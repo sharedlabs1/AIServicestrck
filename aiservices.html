@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Services Comprehensive Curriculum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .quick-access {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .quick-access h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .quick-access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quick-access-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quick-access-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .quick-access-item h4 {
+            margin: 10px 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .quick-access-item p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .quick-access-item .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .footer-nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-nav h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links .nav-link {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .tab-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tab {
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: none;
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .module-overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .module-overview h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+        }
+
+        .learning-path {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .learning-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+        }
+
+        .learning-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .topic-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 3px solid #28a745;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .topic-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .topic-item::before {
+            content: '✓';
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .duration-info {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .duration-badge {
+            background: #17a2b8;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .prerequisites {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+            color: #2c3e50;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .prerequisites h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .lab-requirements {
+            background: linear-gradient(135deg, #e83e8c 0%, #fd7e14 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .lab-requirements h3 {
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: scale(1.05);
+        }
+
+        .outcomes {
+            background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .outcomes h3 {
+            margin-bottom: 15px;
+        }
+
+        .outcomes ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .outcomes li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .outcomes li::before {
+            content: '🎯';
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .trainer-profile {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .trainer-profile h3 {
+            margin-bottom: 15px;
+        }
+
+        .trainer-profile ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .trainer-profile li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .trainer-profile li::before {
+            content: '👨‍🏫';
+            position: absolute;
+            left: 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-indicator {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .learning-path {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .quick-access-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-links">
+                <a href="aiservices.html" class="nav-link active">
+                    <span>🎓</span> Curriculum Overview
+                </a>
+                <a href="alllabs.html" class="nav-link">
+                    <span>📚</span> Complete Labs Index
+                </a>
+                <a href="#contact" class="nav-link">
+                    <span>📞</span> Contact
+                </a>
+                <a href="#enrollment" class="nav-link">
+                    <span>✅</span> Enroll Now
+                </a>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>🤖 AI Services Comprehensive Curriculum</h1>
+            <p>Master Python, Generative AI, APIs & MLOps - Complete Professional Training Program</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">5-6</span>
+                <span>Weeks Program</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">120</span>
+                <span>Hands-on Labs</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">4</span>
+                <span>Core Modules</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">201</span>
+                <span>Learning Topics</span>
+            </div>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="quick-access">
+            <h3>📋 Quick Access</h3>
+            <div class="quick-access-grid">
+                <a href="alllabs.html" class="quick-access-item">
+                    <span class="icon">📚</span>
+                    <h4>All Labs Index</h4>
+                    <p>View complete list of 120 labs</p>
+                </a>
+                <a href="alllabs.html#module1" class="quick-access-item">
+                    <span class="icon">🐍</span>
+                    <h4>Python Labs</h4>
+                    <p>30 Foundation & Advanced Labs</p>
+                </a>
+                <a href="alllabs.html#module2" class="quick-access-item">
+                    <span class="icon">🤖</span>
+                    <h4>AI/LLM Labs</h4>
+                    <p>30 Generative AI Labs</p>
+                </a>
+                <a href="alllabs.html#module3" class="quick-access-item">
+                    <span class="icon">🌐</span>
+                    <h4>API Labs</h4>
+                    <p>30 FastAPI Development Labs</p>
+                </a>
+                <a href="alllabs.html#module4" class="quick-access-item">
+                    <span class="icon">⚙️</span>
+                    <h4>MLOps Labs</h4>
+                    <p>30 Production ML Labs</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="margin-bottom: 30px;">
+            <h3>📋 Complete Lab Index Available</h3>
+            <p><strong>Access the full curriculum:</strong> <a href="alllabs.html" style="color: white; text-decoration: underline;">AI Services Labs - Complete Index (120 Labs)</a></p>
+        </div>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('python')">
+                    🐍 Python Core
+                </button>
+                <button class="tab" onclick="showTab('genai')">
+                    🤖 Generative AI
+                </button>
+                <button class="tab" onclick="showTab('api')">
+                    🚀 API Development
+                </button>
+                <button class="tab" onclick="showTab('mlops')">
+                    ⚙️ MLOps
+                </button>
+            </div>
+
+            <!-- Python Module -->
+            <div id="python" class="tab-content active">
+                <div class="module-overview">
+                    <h2><span class="module-icon">🐍</span> Module 1: Python Core Programming</h2>
+                    <p><strong>Foundation Module:</strong> Master Python fundamentals, OOP, and advanced concepts essential for AI/ML development</p>
+                    <div class="duration-info">
+                        <strong>Duration:</strong> <span class="duration-badge">1.5 Weeks</span> <span class="duration-badge">32 Core Topics</span>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🎯 Core Fundamentals</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Development environment (VS Code, Anaconda/Miniconda, Jupyter Notebook)</div>
+                            <div class="topic-item">Basic Syntax: Variables, data types (int, float, str, bool), operators</div>
+                            <div class="topic-item">Control Flow: if-else, for loops, while loops</div>
+                            <div class="topic-item">Data Structures: Lists, Tuples, Dictionaries, Sets</div>
+                            <div class="topic-item">Functions: Defining, calling, arguments (*args, **kwargs), scope</div>
+                            <div class="topic-item">File I/O: Reading from and writing to files (text, CSV, JSON)</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🔧 Advanced Concepts</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Object-Oriented Programming: Classes, Objects, Inheritance, Polymorphism</div>
+                            <div class="topic-item">Modules & Packages: Importing, creating custom modules</div>
+                            <div class="topic-item">Error Handling: try-except-finally blocks, custom exceptions</div>
+                            <div class="topic-item">Generators & Decorators: Advanced Python features</div>
+                            <div class="topic-item">Regular Expressions: Pattern matching and text processing</div>
+                            <div class="topic-item">Multithreading & Multiprocessing: Concurrent programming</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>📊 Data Science Libraries</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">NumPy: Array operations and mathematical computing</div>
+                            <div class="topic-item">Pandas: Data manipulation and analysis</div>
+                            <div class="topic-item">Matplotlib & Seaborn: Data visualization</div>
+                            <div class="topic-item">SciPy: Scientific computing libraries</div>
+                            <div class="topic-item">Jupyter Notebooks: Interactive development environment</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🧪 Testing & Best Practices</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Unit Testing: Writing and running tests with unittest</div>
+                            <div class="topic-item">Code Documentation: Docstrings and documentation best practices</div>
+                            <div class="topic-item">Virtual Environments: Managing project dependencies</div>
+                            <div class="topic-item">Code Quality: PEP 8, linting, and formatting tools</div>
+                            <div class="topic-item">Debugging: Tools and techniques for troubleshooting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prerequisites">
+                    <h3>📋 Prerequisites</h3>
+                    <ul>
+                        <li>Basic computer literacy and familiarity with programming concepts</li>
+                        <li>Understanding of mathematical concepts (algebra, basic statistics)</li>
+                        <li>Willingness to practice coding regularly</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>💻 Lab Environment</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item"><strong>Python:</strong> 3.9+</div>
+                        <div class="tech-item"><strong>IDE:</strong> VS Code / PyCharm</div>
+                        <div class="tech-item"><strong>Package Manager:</strong> Anaconda</div>
+                        <div class="tech-item"><strong>Jupyter:</strong> Notebook/Lab</div>
+                        <div class="tech-item"><strong>Git:</strong> Version Control</div>
+                        <div class="tech-item"><strong>OS:</strong> Windows/Mac/Linux</div>
+                    </div>
+                </div>
+
+                <div class="outcomes">
+                    <h3>🎯 Learning Outcomes</h3>
+                    <ul>
+                        <li>Write efficient, clean, and maintainable Python code</li>
+                        <li>Implement object-oriented programming principles</li>
+                        <li>Handle data manipulation and analysis tasks</li>
+                        <li>Build and test Python applications</li>
+                        <li>Prepare for advanced AI/ML development</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>🧪 Planned Labs (30 Total)</h3>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🎯 Foundation Labs (1-10)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Development Environment Setup</div>
+                                <div class="topic-item">Basic Syntax, Variables, Data Types</div>
+                                <div class="topic-item">Control Flow: if-else, for loops, while</div>
+                                <div class="topic-item">Data Structures: Lists, Tuples, Dictionaries</div>
+                                <div class="topic-item">Functions: Defining, calling, arguments</div>
+                                <div class="topic-item">Object-Oriented Programming (OOP)</div>
+                                <div class="topic-item">Modules & Packages: Importing, creating</div>
+                                <div class="topic-item">File I/O: Reading from and writing to files</div>
+                                <div class="topic-item">Error Handling: try-except-finally</div>
+                                <div class="topic-item">Generators and Decorators: Advanced concepts</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🔧 Intermediate Labs (11-20)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">List Comprehensions, Dictionary Comprehensions</div>
+                                <div class="topic-item">NumPy: N-dimensional arrays and functions</div>
+                                <div class="topic-item">Pandas: DataFrames, Series, data manipulation</div>
+                                <div class="topic-item">Database Integration: SQLite & MongoDB</div>
+                                <div class="topic-item">SQL Fundamentals to Complex Scripts</div>
+                                <div class="topic-item">Database Connectivity and CRUD Operations</div>
+                                <div class="topic-item">Vector Database - Fundamentals</div>
+                                <div class="topic-item">Virtual Environments: venv or conda</div>
+                                <div class="topic-item">Version Control with Git and GitHub</div>
+                                <div class="topic-item">Testing Frameworks & Quality Assurance</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🚀 Advanced Labs (21-30)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Debugging & Performance Profiling</div>
+                                <div class="topic-item">Documentation: Docstrings, README</div>
+                                <div class="topic-item">API Calling and Response Processing</div>
+                                <div class="topic-item">PDF Extractions and OCR Libraries</div>
+                                <div class="topic-item">CI/CD Concepts</div>
+                                <div class="topic-item">Cloud Platform Overview: AWS, Azure, GCP</div>
+                                <div class="topic-item">Monitoring and Logging for Production</div>
+                                <div class="topic-item">Frontend Fundamentals - HTML, CSS, JavaScript</div>
+                                <div class="topic-item">Building Streamlit apps for POC</div>
+                                <div class="topic-item">Advanced Python Features Integration</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generative AI Module -->
+            <div id="genai" class="tab-content">
+                <div class="module-overview">
+                    <h2><span class="module-icon">🤖</span> Module 2: Generative AI & Large Language Models</h2>
+                    <p><strong>Advanced AI Module:</strong> Comprehensive understanding of LLMs, transformers, and practical AI application development</p>
+                    <div class="duration-info">
+                        <strong>Duration:</strong> <span class="duration-badge">2 Weeks</span> <span class="duration-badge">38 Core Topics</span>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🧠 AI Fundamentals</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Generative AI Fundamentals and differences from Discriminative AI</div>
+                            <div class="topic-item">Types of Generative Models: VAEs, GANs, Diffusion Models</div>
+                            <div class="topic-item">Transformer Architecture: Encoder-Decoder vs. Decoder-Only</div>
+                            <div class="topic-item">Understanding Embeddings and Vector Spaces</div>
+                            <div class="topic-item">Ethical AI & Responsible AI Development</div>
+                            <div class="topic-item">History and evolution of LLMs (GPT, BERT, Llama)</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🔧 LLM Capabilities</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Text generation, summarization, translation, Q&A</div>
+                            <div class="topic-item">Code generation and programming assistance</div>
+                            <div class="topic-item">Ethical considerations, bias, fairness, safety</div>
+                            <div class="topic-item">Prompt Engineering: Crafting effective prompts</div>
+                            <div class="topic-item">Few-shot learning and in-context learning</div>
+                            <div class="topic-item">Chain-of-Thought and advanced prompting techniques</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🛠️ Practical Implementation</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">OpenAI API integration and usage</div>
+                            <div class="topic-item">Hugging Face Transformers library</div>
+                            <div class="topic-item">Fine-tuning pre-trained models</div>
+                            <div class="topic-item">Retrieval-Augmented Generation (RAG) systems</div>
+                            <div class="topic-item">Vector databases and semantic search</div>
+                            <div class="topic-item">LangChain framework for LLM applications</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🚀 Advanced Applications</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Building chatbots and conversational AI</div>
+                            <div class="topic-item">Document analysis and question answering systems</div>
+                            <div class="topic-item">Code generation and review automation</div>
+                            <div class="topic-item">Multi-modal AI: Text, image, and audio processing</div>
+                            <div class="topic-item">AI agents and autonomous systems</div>
+                            <div class="topic-item">Performance optimization and scaling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prerequisites">
+                    <h3>📋 Prerequisites</h3>
+                    <ul>
+                        <li>Completion of Python Core Programming module</li>
+                        <li>Basic understanding of machine learning concepts</li>
+                        <li>Familiarity with APIs and web services</li>
+                        <li>Mathematical foundation (linear algebra, statistics)</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>💻 Lab Environment</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item"><strong>Python:</strong> 3.9+ with ML libraries</div>
+                        <div class="tech-item"><strong>GPU:</strong> CUDA-compatible (recommended)</div>
+                        <div class="tech-item"><strong>APIs:</strong> OpenAI, Hugging Face tokens</div>
+                        <div class="tech-item"><strong>Libraries:</strong> Transformers, LangChain</div>
+                        <div class="tech-item"><strong>Vector DB:</strong> Pinecone/Chroma</div>
+                        <div class="tech-item"><strong>Cloud:</strong> AWS/GCP credits</div>
+                    </div>
+                </div>
+
+                <div class="outcomes">
+                    <h3>🎯 Learning Outcomes</h3>
+                    <ul>
+                        <li>Understand and implement various generative AI models</li>
+                        <li>Build sophisticated LLM-powered applications</li>
+                        <li>Master prompt engineering and optimization techniques</li>
+                        <li>Develop RAG systems for enterprise applications</li>
+                        <li>Apply ethical AI principles in real-world scenarios</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>🧪 Planned Labs (30 Total)</h3>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🎯 Foundation Labs (1-10)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Generative AI Fundamentals and Types</div>
+                                <div class="topic-item">Transformer Architecture: Encoder-Decoder</div>
+                                <div class="topic-item">Understanding Embeddings and Vector Spaces</div>
+                                <div class="topic-item">Ethical AI and Responsible AI Development</div>
+                                <div class="topic-item">History and Evolution of LLMs</div>
+                                <div class="topic-item">LLM Capabilities: Text Generation</div>
+                                <div class="topic-item">Rate Limits, Thresholds & Best Practices</div>
+                                <div class="topic-item">Hugging Face Transformers Library</div>
+                                <div class="topic-item">LangChain/LlamaIndex Orchestration</div>
+                                <div class="topic-item">Evaluation of Generative Models</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🔧 Intermediate Labs (11-20)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Basic Prompt Engineering: Instructions</div>
+                                <div class="topic-item">Advanced Prompting: Few-shot, Chain-of-Thought</div>
+                                <div class="topic-item">Parameter Tuning: Temperature, Top-p</div>
+                                <div class="topic-item">Retrieval-Augmented Generation (RAG)</div>
+                                <div class="topic-item">RAG Retrieval Techniques: Dense, Sparse</div>
+                                <div class="topic-item">RAG Integration: Connecting retrieval systems</div>
+                                <div class="topic-item">RAG Optimization: Re-ranking, Filtering</div>
+                                <div class="topic-item">Introduction to AI Agents and Tools</div>
+                                <div class="topic-item">Agent Architectures: ReAct, Plan-Execute</div>
+                                <div class="topic-item">Agent Loops and Execution Flow</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🚀 Advanced Labs (21-30)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Designing Effective Tools for AI Agents</div>
+                                <div class="topic-item">Creating Custom Tools: Python Functions</div>
+                                <div class="topic-item">Code Execution as a Tool</div>
+                                <div class="topic-item">Guardrails and Safety Layers for AI</div>
+                                <div class="topic-item">Agent to Agent Communications</div>
+                                <div class="topic-item">Model Context Protocol Fundamentals</div>
+                                <div class="topic-item">Advanced LLM Fine-tuning Concepts</div>
+                                <div class="topic-item">Multimodal AI Integration</div>
+                                <div class="topic-item">LLM Performance Optimization</div>
+                                <div class="topic-item">Production LLM Deployment Strategies</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Module -->
+            <div id="api" class="tab-content">
+                <div class="module-overview">
+                    <h2><span class="module-icon">🚀</span> Module 3: API Design, Development & Deployment</h2>
+                    <p><strong>Backend Development Module:</strong> Master RESTful API development, FastAPI, authentication, and cloud deployment</p>
+                    <div class="duration-info">
+                        <strong>Duration:</strong> <span class="duration-badge">2 Weeks</span> <span class="duration-badge">36 Core Topics</span>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🌐 Web & API Fundamentals</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">HTTP methods (GET, POST, PUT, DELETE) and status codes</div>
+                            <div class="topic-item">REST principles and architectural patterns</div>
+                            <div class="topic-item">JSON format and data serialization</div>
+                            <div class="topic-item">API authentication and security basics</div>
+                            <div class="topic-item">API documentation and testing tools</div>
+                            <div class="topic-item">Postman and API testing strategies</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>⚡ FastAPI Development</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">FastAPI installation and basic application setup</div>
+                            <div class="topic-item">Path Operations: @app.get, @app.post, etc.</div>
+                            <div class="topic-item">Path Parameters & Query Parameters</div>
+                            <div class="topic-item">Request Body with custom JSON structure</div>
+                            <div class="topic-item">Dependency Injection System</div>
+                            <div class="topic-item">Automatic API documentation with Swagger</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🔐 Security & Authentication</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">JWT tokens and OAuth 2.0 implementation</div>
+                            <div class="topic-item">User authentication and authorization</div>
+                            <div class="topic-item">API rate limiting and throttling</div>
+                            <div class="topic-item">CORS handling and security headers</div>
+                            <div class="topic-item">Input validation and sanitization</div>
+                            <div class="topic-item">Security best practices and vulnerability prevention</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🗄️ Database Integration</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">SQLAlchemy ORM integration</div>
+                            <div class="topic-item">Database models and relationships</div>
+                            <div class="topic-item">CRUD operations and query optimization</div>
+                            <div class="topic-item">Database migrations and schema management</div>
+                            <div class="topic-item">NoSQL integration (MongoDB, Redis)</div>
+                            <div class="topic-item">Database connection pooling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>☁️ Cloud Deployment</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Docker containerization for APIs</div>
+                            <div class="topic-item">AWS/GCP/Azure deployment strategies</div>
+                            <div class="topic-item">CI/CD pipelines for API deployment</div>
+                            <div class="topic-item">Load balancing and auto-scaling</div>
+                            <div class="topic-item">Monitoring and logging implementation</div>
+                            <div class="topic-item">Performance optimization and caching</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🔄 Advanced Patterns</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Microservices architecture patterns</div>
+                            <div class="topic-item">API versioning and backward compatibility</div>
+                            <div class="topic-item">Event-driven architecture</div>
+                            <div class="topic-item">GraphQL vs REST comparison</div>
+                            <div class="topic-item">Real-time APIs with WebSockets</div>
+                            <div class="topic-item">API governance and lifecycle management</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prerequisites">
+                    <h3>📋 Prerequisites</h3>
+                    <ul>
+                        <li>Completion of Python Core Programming module</li>
+                        <li>Basic understanding of databases (SQL concepts)</li>
+                        <li>Familiarity with web technologies (HTML, JSON)</li>
+                        <li>Understanding of client-server architecture</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>💻 Lab Environment</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item"><strong>FastAPI:</strong> Latest version</div>
+                        <div class="tech-item"><strong>Database:</strong> PostgreSQL/SQLite</div>
+                        <div class="tech-item"><strong>Testing:</strong> Pytest, Postman</div>
+                        <div class="tech-item"><strong>Docker:</strong> Containerization</div>
+                        <div class="tech-item"><strong>Cloud:</strong> AWS/GCP account</div>
+                        <div class="tech-item"><strong>Monitoring:</strong> Logging tools</div>
+                    </div>
+                </div>
+
+                <div class="outcomes">
+                    <h3>🎯 Learning Outcomes</h3>
+                    <ul>
+                        <li>Design and build robust RESTful APIs</li>
+                        <li>Implement comprehensive security and authentication</li>
+                        <li>Deploy scalable APIs to cloud platforms</li>
+                        <li>Optimize API performance and monitoring</li>
+                        <li>Follow industry best practices and patterns</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>🧪 Planned Labs (30 Total)</h3>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🎯 Foundation Labs (1-10)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Web and API Fundamentals and REST</div>
+                                <div class="topic-item">HTTP Methods: GET, POST, PUT, DELETE</div>
+                                <div class="topic-item">REST Principles and JSON Format</div>
+                                <div class="topic-item">FastAPI Installation and Basic Setup</div>
+                                <div class="topic-item">Path Operations and Parameters</div>
+                                <div class="topic-item">Request Body Validation and Serialization</div>
+                                <div class="topic-item">Dependency Injection System</div>
+                                <div class="topic-item">Error Handling in APIs</div>
+                                <div class="topic-item">Async/await for Asynchronous Operations</div>
+                                <div class="topic-item">Integrating AI Models into APIs</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🔧 Intermediate Labs (11-20)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">LLM API Integration using LangChain</div>
+                                <div class="topic-item">Streaming Responses from LLMs</div>
+                                <div class="topic-item">Building a Generate Endpoint</div>
+                                <div class="topic-item">API Routers and Structure Modularization</div>
+                                <div class="topic-item">Authentication and Authorization</div>
+                                <div class="topic-item">Session Management and Background Tasks</div>
+                                <div class="topic-item">Rate Throttling and Concurrency Control</div>
+                                <div class="topic-item">Security and Best Practices: Key Management</div>
+                                <div class="topic-item">Database Integration with SQLAlchemy</div>
+                                <div class="topic-item">Middleware and CORS Implementation</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🚀 Advanced Labs (21-30)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Unit Testing API Applications</div>
+                                <div class="topic-item">API Documentation and Testing Tools</div>
+                                <div class="topic-item">Code Review and Feedback Process</div>
+                                <div class="topic-item">Vector DB Integration Fundamentals</div>
+                                <div class="topic-item">Vector Database Options: ChromaDB, Pinecone</div>
+                                <div class="topic-item">Vector Search and Retrieval Implementation</div>
+                                <div class="topic-item">Introduction to Containers and Docker</div>
+                                <div class="topic-item">Writing Dockerfile and Building Images</div>
+                                <div class="topic-item">Docker Compose for Multi-service Apps</div>
+                                <div class="topic-item">Containerizing API Applications</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MLOps Module -->
+            <div id="mlops" class="tab-content">
+                <div class="module-overview">
+                    <h2><span class="module-icon">⚙️</span> Module 4: MLOps - Machine Learning Operations</h2>
+                    <p><strong>Enterprise ML Module:</strong> End-to-end ML pipeline development, deployment, monitoring, and maintenance</p>
+                    <div class="duration-info">
+                        <strong>Duration:</strong> <span class="duration-badge">2.5 Weeks</span> <span class="duration-badge">95 Core Topics</span>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🔄 Data Engineering for ML</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Introduction to Data Engineering principles</div>
+                            <div class="topic-item">Data Collection and Gathering from multiple sources</div>
+                            <div class="topic-item">Data Cleaning and Preprocessing techniques</div>
+                            <div class="topic-item">Data Validation and Preparation for Training</div>
+                            <div class="topic-item">Creating Scalable Data Ingestion Pipelines</div>
+                            <div class="topic-item">Feature Engineering and Validation in Pipelines</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🏗️ ML Pipeline Development</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Building Scalable Data Pipelines</div>
+                            <div class="topic-item">Model Training Pipeline Architecture</div>
+                            <div class="topic-item">Automated Feature Engineering</div>
+                            <div class="topic-item">Model Validation and Testing Frameworks</div>
+                            <div class="topic-item">Pipeline Orchestration with Apache Airflow</div>
+                            <div class="topic-item">Version Control for ML (DVC, MLflow)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🚀 Model Deployment</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Model Serving Strategies (Batch vs Real-time)</div>
+                            <div class="topic-item">Containerization with Docker and Kubernetes</div>
+                            <div class="topic-item">Model APIs and Microservices Architecture</div>
+                            <div class="topic-item">Cloud Deployment (AWS SageMaker, GCP Vertex AI)</div>
+                            <div class="topic-item">A/B Testing for Model Performance</div>
+                            <div class="topic-item">Blue-Green Deployment Strategies</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>📊 Monitoring & Observability</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Model Performance Monitoring</div>
+                            <div class="topic-item">Data Drift and Model Drift Detection</div>
+                            <div class="topic-item">Real-time Alerting and Notification Systems</div>
+                            <div class="topic-item">Logging and Metrics Collection</div>
+                            <div class="topic-item">Model Retraining Automation</div>
+                            <div class="topic-item">Performance Benchmarking and SLA Management</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-path">
+                    <div class="learning-section">
+                        <h3>🏢 Enterprise MLOps</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">MLOps Governance and Compliance</div>
+                            <div class="topic-item">Model Registry and Lifecycle Management</div>
+                            <div class="topic-item">Security and Privacy in ML Systems</div>
+                            <div class="topic-item">Scalability and Cost Optimization</div>
+                            <div class="topic-item">Team Collaboration and Workflow Management</div>
+                            <div class="topic-item">ROI Measurement and Business Impact Analysis</div>
+                        </div>
+                    </div>
+
+                    <div class="learning-section">
+                        <h3>🛠️ Tools & Platforms</h3>
+                        <div class="topic-grid">
+                            <div class="topic-item">Kubeflow for ML Workflows</div>
+                            <div class="topic-item">MLflow for Experiment Tracking</div>
+                            <div class="topic-item">Apache Airflow for Orchestration</div>
+                            <div class="topic-item">Prometheus and Grafana for Monitoring</div>
+                            <div class="topic-item">Jenkins/GitHub Actions for CI/CD</div>
+                            <div class="topic-item">Terraform for Infrastructure as Code</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prerequisites">
+                    <h3>📋 Prerequisites</h3>
+                    <ul>
+                        <li>Completion of Python Core Programming module</li>
+                        <li>Strong foundation in machine learning concepts</li>
+                        <li>Experience with data science libraries (pandas, scikit-learn)</li>
+                        <li>Basic understanding of cloud platforms and DevOps</li>
+                        <li>Familiarity with API development concepts</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>💻 Lab Environment</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item"><strong>ML Libraries:</strong> Scikit-learn, TensorFlow, PyTorch</div>
+                        <div class="tech-item"><strong>MLOps Tools:</strong> MLflow, Kubeflow, DVC</div>
+                        <div class="tech-item"><strong>Cloud:</strong> AWS/GCP/Azure with ML services</div>
+                        <div class="tech-item"><strong>Containers:</strong> Docker, Kubernetes</div>
+                        <div class="tech-item"><strong>Orchestration:</strong> Apache Airflow</div>
+                        <div class="tech-item"><strong>Monitoring:</strong> Prometheus, Grafana</div>
+                    </div>
+                </div>
+
+                <div class="outcomes">
+                    <h3>🎯 Learning Outcomes</h3>
+                    <ul>
+                        <li>Design and implement end-to-end ML pipelines</li>
+                        <li>Deploy ML models at enterprise scale</li>
+                        <li>Implement comprehensive monitoring and observability</li>
+                        <li>Manage ML model lifecycle and governance</li>
+                        <li>Optimize ML systems for performance and cost</li>
+                        <li>Apply MLOps best practices in production environments</li>
+                    </ul>
+                </div>
+
+                <div class="lab-requirements">
+                    <h3>🧪 Planned Labs (30 Total)</h3>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🎯 Foundation Labs (1-10)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Data Engineering for Machine Learning</div>
+                                <div class="topic-item">Data Collection, Cleaning and Preprocessing</div>
+                                <div class="topic-item">Data Validation and Preparation</div>
+                                <div class="topic-item">Creating Scalable Data Ingestion Pipelines</div>
+                                <div class="topic-item">Feature Engineering and Validation</div>
+                                <div class="topic-item">Introduction to Machine Learning Pipelines</div>
+                                <div class="topic-item">DevOps Principles for Machine Learning</div>
+                                <div class="topic-item">Source Control for ML Projects</div>
+                                <div class="topic-item">Automate Machine Learning Workflows</div>
+                                <div class="topic-item">Continuous Deployment for Machine Learning</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🔧 Intermediate Labs (11-20)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">ML Pipelines: Data Versioning</div>
+                                <div class="topic-item">Azure Machine Learning Workspace Setup</div>
+                                <div class="topic-item">Azure ML Pipelines and Publishing</div>
+                                <div class="topic-item">Managing Machine Learning Workspaces</div>
+                                <div class="topic-item">Role-Based Access Control (RBAC)</div>
+                                <div class="topic-item">Implementing AI Pipelines and Compute</div>
+                                <div class="topic-item">Azure Data Science Virtual Machines</div>
+                                <div class="topic-item">Managing Experiments and AutoML</div>
+                                <div class="topic-item">Datastore vs Dataset Management</div>
+                                <div class="topic-item">Monitoring ML Model Training Pipelines</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="learning-path">
+                        <div class="learning-section">
+                            <h3>🚀 Advanced Labs (21-30)</h3>
+                            <div class="topic-grid">
+                                <div class="topic-item">Azure MLOps with CI/CD Pipelines</div>
+                                <div class="topic-item">Continuous Integration for ML</div>
+                                <div class="topic-item">Continuous Deployment for Staging</div>
+                                <div class="topic-item">Testing End-to-End MLOps Pipelines</div>
+                                <div class="topic-item">GitHub Actions and Azure Machine Learning</div>
+                                <div class="topic-item">Databricks MLOps with MLflow</div>
+                                <div class="topic-item">Azure ML SDK V2 and MLOps Acceleration</div>
+                                <div class="topic-item">Responsible AI Implementation</div>
+                                <div class="topic-item">Feature Store: Feast in Azure</div>
+                                <div class="topic-item">Model Monitoring and Drift Detection</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainer-profile">
+            <h3>👨‍🏫 Comprehensive Trainer Qualifications</h3>
+            <ul>
+                <li><strong>Technical Experience:</strong> 10+ years in software development with 5+ years in AI/ML</li>
+                <li><strong>Industry Background:</strong> Enterprise software, data science, cloud architecture, and DevOps</li>
+                <li><strong>Certifications:</strong> AWS/GCP ML Engineer, Kubernetes, Python Institute certifications</li>
+                <li><strong>Specializations:</strong> MLOps, generative AI, API development, Python ecosystem</li>
+                <li><strong>Teaching Experience:</strong> Corporate training, bootcamp instruction, university-level courses</li>
+                <li><strong>Project Experience:</strong> Led multiple AI/ML projects from conception to production deployment</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🎓 Complete Learning Path</h3>
+            <p><strong>Total Program Duration:</strong> 5-6 weeks intensive training | <strong>Certification:</strong> Industry-recognized AI Services Professional Certificate</p>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <h3>🔗 Navigation & Resources</h3>
+            <div class="footer-links">
+                <a href="alllabs.html" class="nav-link">
+                    <span>📚</span> View All Labs
+                </a>
+                <a href="#python" class="nav-link" onclick="showTab('python')">
+                    <span>🐍</span> Python Module
+                </a>
+                <a href="#genai" class="nav-link" onclick="showTab('genai')">
+                    <span>🤖</span> AI Module
+                </a>
+                <a href="#api" class="nav-link" onclick="showTab('api')">
+                    <span>🌐</span> API Module
+                </a>
+                <a href="#mlops" class="nav-link" onclick="showTab('mlops')">
+                    <span>⚙️</span> MLOps Module
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            const targetTab = document.querySelector(`[onclick="showTab('${tabName}')"]`);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 01: Introduction to Development Environment Setup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .lab-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Navigation Header */
+        .lab-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .lab-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn.secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Left Sidebar - Lab Steps */
+        .lab-sidebar {
+            width: 45%;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            padding-top: 80px;
+            transition: width 0.3s ease;
+        }
+
+        .lab-sidebar.collapsed {
+            width: 5%;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .sidebar-collapsed-content {
+            display: none;
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .lab-sidebar.collapsed .sidebar-content {
+            display: none;
+        }
+
+        .lab-sidebar.collapsed .sidebar-collapsed-content {
+            display: block;
+        }
+
+        .collapse-btn {
+            position: absolute;
+            top: 50%;
+            right: -15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .collapse-btn:hover {
+            background: #5a6fd8;
+            transform: scale(1.1);
+        }
+
+        .lab-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .lab-info h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .lab-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .progress-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .lab-steps {
+            margin-top: 20px;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .step.completed {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .step-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .step.active .step-header {
+            background: #667eea;
+            color: white;
+        }
+
+        .step.completed .step-header {
+            background: #28a745;
+            color: white;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .step.completed .step-number {
+            background: #28a745;
+        }
+
+        .step.completed .step-number::before {
+            content: '✓';
+        }
+
+        .step-title {
+            flex: 1;
+            margin-left: 15px;
+            font-weight: 600;
+        }
+
+        .step-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .step.expanded .step-icon {
+            transform: rotate(180deg);
+        }
+
+        .step-content {
+            display: none;
+            padding: 20px;
+            background: white;
+        }
+
+        .step.expanded .step-content {
+            display: block;
+        }
+
+        .step-description {
+            margin-bottom: 15px;
+            color: #6c757d;
+        }
+
+        .step-tasks {
+            list-style: none;
+        }
+
+        .step-task {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-checkbox {
+            transform: scale(1.2);
+        }
+
+        .step-code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .copy-btn:hover {
+            background: #2d3748;
+        }
+
+        .step-tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .step-warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Right Panel - VM/IDE */
+        .vm-panel {
+            flex: 1;
+            background: #1a1a1a;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding-top: 80px;
+        }
+
+        .vm-header {
+            background: #2d3748;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #4a5568;
+        }
+
+        .vm-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vm-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .vm-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .vm-btn:hover {
+            background: #667eea;
+        }
+
+        .vm-btn.success {
+            background: #28a745;
+        }
+
+        .vm-btn.warning {
+            background: #ffc107;
+            color: #2d3748;
+        }
+
+        .vm-content {
+            flex: 1;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: #a0aec0;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .vm-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .vm-placeholder h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .vm-placeholder p {
+            max-width: 400px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        .start-vm-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .start-vm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .vm-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #dc3545;
+        }
+
+        .status-dot.connected {
+            background: #28a745;
+        }
+
+        .status-dot.connecting {
+            background: #ffc107;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Terminal Simulation */
+        .terminal {
+            background: #1a1a1a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            height: 100%;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+
+        .terminal-prompt {
+            color: #00ff00;
+        }
+
+        .terminal-command {
+            color: #ffffff;
+        }
+
+        .terminal-output {
+            color: #a0aec0;
+        }
+
+        .terminal-error {
+            color: #ff6b6b;
+        }
+
+        .terminal-success {
+            color: #51cf66;
+        }
+
+        /* VS Code Simulator */
+        .vscode-simulator {
+            background: #1e1e1e;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+        }
+
+        .vscode-header {
+            background: #323233;
+            color: #cccccc;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #2d2d30;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vscode-tab {
+            background: #2d2d30;
+            padding: 6px 12px;
+            border-radius: 4px 4px 0 0;
+            border: 1px solid #464647;
+            cursor: pointer;
+        }
+
+        .vscode-tab.active {
+            background: #1e1e1e;
+            border-bottom: 1px solid #1e1e1e;
+        }
+
+        .vscode-editor {
+            flex: 1;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-y: auto;
+        }
+
+        .code-line {
+            display: flex;
+            align-items: center;
+            min-height: 20px;
+            margin-bottom: 2px;
+        }
+
+        .line-number {
+            color: #858585;
+            margin-right: 20px;
+            width: 30px;
+            text-align: right;
+            font-size: 0.8rem;
+        }
+
+        .code-content {
+            color: #d4d4d4;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        /* VM Mode Selector */
+        .vm-mode-selector {
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            padding: 10px 20px;
+            display: none;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Python VM Styles */
+        .python-vm {
+            background: #ffffff;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+        }
+
+        .python-toolbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        .python-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .python-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .python-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .python-editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .python-code-area {
+            flex: 1;
+            border: none;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            background: #f8f9fa;
+            color: #495057;
+            resize: none;
+            outline: none;
+            min-height: 250px;
+        }
+
+        .python-output {
+            background: #1a1a1a;
+            color: #00ff00;
+            border-top: 1px solid #dee2e6;
+            height: 200px;
+            overflow-y: auto;
+        }
+
+        .output-header {
+            background: #343a40;
+            color: white;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .output-content {
+            padding: 15px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+
+        /* Jupyter Simulator */
+        .jupyter-simulator {
+            background: #fafafa;
+            height: 100%;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        /* File Explorer */
+        .file-explorer {
+            background: #252526;
+            width: 250px;
+            border-right: 1px solid #2d2d30;
+            display: none;
+        }
+
+        .explorer-header {
+            background: #2d2d30;
+            color: #cccccc;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 1px solid #464647;
+        }
+
+        .file-tree {
+            padding: 10px;
+        }
+
+        .file-item {
+            color: #cccccc;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .file-item:hover {
+            background: #2a2d2e;
+        }
+
+        .file-item.active {
+            background: #094771;
+        }
+
+        .file-icon {
+            width: 16px;
+            text-align: center;
+        }
+
+        /* VM Mode Selector */
+        .vm-mode-selector {
+            background: #2d3748;
+            padding: 10px 20px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .mode-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+        }
+
+        .mode-btn:hover {
+            background: #667eea;
+        }
+
+        /* Python VM Integration */
+        .python-vm {
+            background: #1a1a1a;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+        }
+
+        .python-toolbar {
+            background: #2d3748;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .python-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .python-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .python-btn:hover {
+            background: #667eea;
+        }
+
+        .python-editor {
+            flex: 1;
+            display: flex;
+        }
+
+        .python-code-area {
+            flex: 1;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            font-size: 0.9rem;
+            border: none;
+            outline: none;
+            resize: none;
+            line-height: 1.5;
+        }
+
+        .python-output {
+            width: 40%;
+            background: #1a1a1a;
+            border-left: 1px solid #2d2d30;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-header {
+            background: #2d3748;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .output-content {
+            flex: 1;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            font-size: 0.9rem;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .lab-sidebar {
+                width: 100%;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                z-index: 999;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .lab-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .vm-panel {
+                width: 100%;
+            }
+
+            .mobile-toggle {
+                display: block;
+                background: #667eea;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .lab-sidebar {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .vm-panel {
+            animation: fadeInRight 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Lab Header -->
+    <div class="lab-header">
+        <div class="header-content">
+            <div class="lab-title">
+                🐍 Module 1 - Lab 01: Introduction to Development Environment Setup
+            </div>
+            <div class="nav-controls">
+                <button class="mobile-toggle" onclick="toggleSidebar()">
+                    📚 Lab Steps
+                </button>
+                <a href="alllabs.html" class="nav-btn secondary">
+                    ← Back to Labs
+                </a>
+                <a href="#next-lab" class="nav-btn primary">
+                    Next Lab →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="lab-container">
+        <!-- Left Sidebar - Lab Steps -->
+        <div class="lab-sidebar" id="labSidebar">
+            <button class="collapse-btn" onclick="toggleSidebarCollapse()">
+                <span id="collapseIcon">←</span>
+            </button>
+            
+            <div class="sidebar-collapsed-content" onclick="toggleSidebarCollapse()">
+                Lab Steps
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Lab Information -->
+                <div class="lab-info">
+                    <h1>Lab 01: Development Environment Setup</h1>
+                    <p>Set up your complete Python development environment with essential tools and configurations.</p>
+                    
+                    <div class="lab-meta">
+                        <div class="meta-item">
+                            <div class="meta-label">Difficulty</div>
+                            <div class="meta-value">Beginner</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Duration</div>
+                            <div class="meta-value">1-2 hrs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0 of 6 steps completed</div>
+                </div>
+
+                <!-- Lab Steps -->
+                <div class="lab-steps">
+                    <!-- Step 1: Prerequisites Check -->
+                    <div class="step active expanded" id="step1">
+                        <div class="step-header" onclick="toggleStep(1)">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Prerequisites Check</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Verify that your system meets the minimum requirements for Python development.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Check operating system compatibility (Windows 10+, macOS 10.14+, Ubuntu 18.04+)
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Verify at least 4GB RAM and 5GB free disk space
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Ensure admin/sudo privileges for software installation
+                                </li>
+                            </ul>
+                            <div class="step-tip">
+                                <strong>💡 Tip:</strong> If using Windows, enable Windows Subsystem for Linux (WSL2) for better Python development experience.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Python Installation -->
+                    <div class="step" id="step2">
+                        <div class="step-header" onclick="toggleStep(2)">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Install Python 3.9+</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Download and install the latest Python version with proper configuration.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Download Python from python.org or use package manager
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install with "Add to PATH" option enabled
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Verify installation with version check
+                                </li>
+                            </ul>
+                            <div class="step-code">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+# Check Python version
+python --version
+# or
+python3 --version
+
+# Expected output: Python 3.9.x or higher
+                            </div>
+                            <div class="step-warning">
+                                <strong>⚠️ Important:</strong> Make sure you install Python 3.9 or higher. Some AI libraries require newer Python versions.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Git Installation -->
+                    <div class="step" id="step3">
+                        <div class="step-header" onclick="toggleStep(3)">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Install Git Version Control</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Install Git for version control and collaboration.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Download and install Git from git-scm.com
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Configure Git with your name and email
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Verify Git installation
+                                </li>
+                            </ul>
+                            <div class="step-code">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+# Configure Git (replace with your details)
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+# Verify Git installation
+git --version
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: VS Code Installation -->
+                    <div class="step" id="step4">
+                        <div class="step-header" onclick="toggleStep(4)">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Install VS Code & Extensions</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Set up Visual Studio Code with essential Python extensions.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Download and install VS Code from code.visualstudio.com
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install Python extension by Microsoft
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install Jupyter extension for notebook support
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install GitLens for enhanced Git integration
+                                </li>
+                            </ul>
+                            <div class="step-tip">
+                                <strong>💡 Recommended Extensions:</strong>
+                                <ul style="margin-top: 10px; margin-left: 20px;">
+                                    <li>Python (ms-python.python)</li>
+                                    <li>Jupyter (ms-toolsai.jupyter)</li>
+                                    <li>GitLens (eamodio.gitlens)</li>
+                                    <li>Pylance (ms-python.vscode-pylance)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Virtual Environment -->
+                    <div class="step" id="step5">
+                        <div class="step-header" onclick="toggleStep(5)">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Create Virtual Environment</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Create and activate a Python virtual environment for isolated development.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Create a new virtual environment
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Activate the virtual environment
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Upgrade pip to latest version
+                                </li>
+                            </ul>
+                            <div class="step-code">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+# Create virtual environment
+python -m venv ai-services-env
+
+# Activate virtual environment
+# Windows:
+ai-services-env\Scripts\activate
+# macOS/Linux:
+source ai-services-env/bin/activate
+
+# Upgrade pip
+python -m pip install --upgrade pip
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Install Essential Packages -->
+                    <div class="step" id="step6">
+                        <div class="step-header" onclick="toggleStep(6)">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Install Essential Python Packages</div>
+                            <div class="step-icon">▼</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-description">
+                                Install core Python packages that will be used throughout the course.
+                            </div>
+                            <ul class="step-tasks">
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install Jupyter for interactive development
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install pandas and numpy for data manipulation
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Install requests for API interactions
+                                </li>
+                                <li class="step-task">
+                                    <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+                                    Verify installations
+                                </li>
+                            </ul>
+                            <div class="step-code">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+# Install essential packages
+pip install jupyter pandas numpy requests matplotlib seaborn
+
+# Verify installations
+python -c "import pandas, numpy, requests; print('All packages installed successfully!')"
+
+# Start Jupyter notebook (optional)
+jupyter notebook
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - VM/IDE -->
+        <div class="vm-panel">
+            <div class="vm-header">
+                <div class="vm-title">
+                    <span>💻</span> Development Environment
+                </div>
+                <div class="vm-controls">
+                    <button class="vm-btn" onclick="connectVM()">Connect</button>
+                    <button class="vm-btn warning" onclick="resetVM()">Reset</button>
+                    <button class="vm-btn success" onclick="saveProgress()">Save Progress</button>
+                </div>
+            </div>
+            
+            <div class="vm-mode-selector" id="vmModeSelector" style="display: none;">
+                <button class="mode-btn active" onclick="switchMode('terminal')">Terminal</button>
+                <button class="mode-btn" onclick="switchMode('vscode')">VS Code</button>
+                <button class="mode-btn" onclick="switchMode('python')">Python IDE</button>
+                <button class="mode-btn" onclick="switchMode('jupyter')">Jupyter</button>
+            </div>
+            
+            <div class="vm-status" id="vmStatus">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Disconnected</span>
+            </div>
+
+            <div class="vm-content" id="vmContent">
+                <div class="vm-placeholder" id="vmPlaceholder">
+                    <div class="icon">🖥️</div>
+                    <h3>Virtual Development Environment</h3>
+                    <p>Click "Connect" to start your virtual machine with pre-configured Python development environment. You'll have access to terminal, VS Code, Python IDE, and all necessary tools.</p>
+                    <button class="start-vm-btn" onclick="connectVM()">
+                        🚀 Start Development Environment
+                    </button>
+                </div>
+
+                <!-- Terminal Mode -->
+                <div class="terminal" id="terminal" style="display: none;">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@ai-services:~$</span> <span class="terminal-command">python --version</span>
+                    </div>
+                    <div class="terminal-line terminal-output">Python 3.9.16</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@ai-services:~$</span> <span class="terminal-command">pip --version</span>
+                    </div>
+                    <div class="terminal-line terminal-output">pip 23.1.2 from /usr/local/lib/python3.9/site-packages/pip (python 3.9)</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@ai-services:~$</span> <span class="terminal-command">git --version</span>
+                    </div>
+                    <div class="terminal-line terminal-output">git version 2.39.2</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@ai-services:~$</span> <span class="terminal-command">code --version</span>
+                    </div>
+                    <div class="terminal-line terminal-output">1.79.2</div>
+                    <div class="terminal-line terminal-output">Universal</div>
+                    <div class="terminal-line terminal-output">1.79.2</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">user@ai-services:~$</span> <span id="terminalCursor">_</span>
+                    </div>
+                </div>
+
+                <!-- VS Code Simulator -->
+                <div class="vscode-simulator" id="vscode">
+                    <div class="vscode-header">
+                        <div class="vscode-tab active">hello.py</div>
+                        <div class="vscode-tab">requirements.txt</div>
+                        <span style="margin-left: auto;">📁 /workspace/lab01</span>
+                    </div>
+                    <div class="vscode-editor">
+                        <div class="code-line">
+                            <span class="line-number">1</span>
+                            <span class="code-content"><span class="comment"># Lab 01: Environment Setup Verification</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">2</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">3</span>
+                            <span class="code-content"><span class="keyword">import</span> sys</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">4</span>
+                            <span class="code-content"><span class="keyword">import</span> platform</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">5</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">6</span>
+                            <span class="code-content"><span class="keyword">def</span> <span class="function">check_environment</span>():</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">7</span>
+                            <span class="code-content">    <span class="string">"Check Python environment setup"</span></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">8</span>
+                            <span class="code-content">    <span class="function">print</span>(<span class="string">f"Python version: {sys.version}"</span>)</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">9</span>
+                            <span class="code-content">    <span class="function">print</span>(<span class="string">f"Platform: {platform.system()}"</span>)</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">10</span>
+                            <span class="code-content">    <span class="function">print</span>(<span class="string">"Environment setup complete! ✅"</span>)</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">11</span>
+                            <span class="code-content"></span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">12</span>
+                            <span class="code-content"><span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">13</span>
+                            <span class="code-content">    <span class="function">check_environment</span>()</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Python IDE -->
+                <div class="python-vm" id="pythonIDE">
+                    <div class="python-toolbar">
+                        <div class="python-controls">
+                            <button class="python-btn" onclick="runPythonCode()">▶️ Run</button>
+                            <button class="python-btn" onclick="clearPythonOutput()">🗑️ Clear</button>
+                            <button class="python-btn" onclick="loadSampleCode()">📝 Sample</button>
+                        </div>
+                        <span>Python Interactive Environment</span>
+                    </div>
+                    <div class="python-editor">
+                        <textarea class="python-code-area" id="pythonCode" placeholder="# Enter your Python code here
+# Example:
+print('Hello from Lab 01!')
+import sys
+print(f'Python version: {sys.version}')
+
+# Verify environment setup
+try:
+    import pandas as pd
+    import numpy as np
+    print('✅ Data science libraries installed!')
+except ImportError as e:
+    print(f'❌ Missing library: {e}')
+">
+                        </textarea>
+                        <div class="python-output">
+                            <div class="output-header">📤 Output</div>
+                            <div class="output-content" id="pythonOutput">Ready to execute Python code...
+Click "Run" to execute your code.
+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jupyter Simulator -->
+                <div class="jupyter-simulator" id="jupyter" style="display: none; background: #fafafa; height: 100%; overflow-y: auto;">
+                    <div style="padding: 20px;">
+                        <div style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;">
+                            <div style="background: #f7f7f7; padding: 8px 12px; border-bottom: 1px solid #ddd; font-family: monospace; font-size: 0.9rem;">
+                                In [1]:
+                            </div>
+                            <div style="padding: 12px; font-family: 'Courier New', monospace; background: #f9f9f9;">
+# Welcome to Jupyter Notebook Environment
+print("Lab 01: Environment Setup Verification")
+print("Jupyter is ready for interactive Python development!")
+                            </div>
+                            <div style="padding: 12px; border-top: 1px solid #eee; font-family: 'Courier New', monospace; color: #333;">
+Lab 01: Environment Setup Verification<br>
+Jupyter is ready for interactive Python development!
+                            </div>
+                        </div>
+                        <div style="background: white; border: 1px solid #ddd; border-radius: 4px;">
+                            <div style="background: #f7f7f7; padding: 8px 12px; border-bottom: 1px solid #ddd; font-family: monospace; font-size: 0.9rem;">
+                                In [2]:
+                            </div>
+                            <div style="padding: 12px; font-family: 'Courier New', monospace; background: #f9f9f9;">
+# Check installed packages
+import pkg_resources
+installed_packages = [d.project_name for d in pkg_resources.working_set]
+print(f"Total packages installed: {len(installed_packages)}")
+print("Key packages:", [pkg for pkg in ['numpy', 'pandas', 'matplotlib'] if pkg in installed_packages])
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let completedSteps = 0;
+        let isConnected = false;
+
+        // Toggle step expansion
+        function toggleStep(stepNumber) {
+            const step = document.getElementById(`step${stepNumber}`);
+            const isExpanded = step.classList.contains('expanded');
+            
+            // Close all steps
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('expanded');
+                s.classList.remove('active');
+            });
+            
+            if (!isExpanded) {
+                step.classList.add('expanded');
+                step.classList.add('active');
+                currentStep = stepNumber;
+            }
+        }
+
+        // Update progress based on completed tasks
+        function updateProgress() {
+            const totalTasks = document.querySelectorAll('.task-checkbox').length;
+            const completedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+            const progressPercentage = (completedTasks / totalTasks) * 100;
+            
+            document.getElementById('progressFill').style.width = progressPercentage + '%';
+            document.getElementById('progressText').textContent = `${completedTasks} of ${totalTasks} tasks completed`;
+            
+            // Mark steps as completed based on their tasks
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepTasks = step.querySelectorAll('.task-checkbox');
+                const stepCompletedTasks = step.querySelectorAll('.task-checkbox:checked');
+                
+                if (stepTasks.length > 0 && stepTasks.length === stepCompletedTasks.length) {
+                    step.classList.add('completed');
+                } else {
+                    step.classList.remove('completed');
+                }
+            });
+        }
+
+        // Copy code to clipboard
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const code = codeBlock.textContent.replace('Copy', '').trim();
+            
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+
+        // VM Controls
+        let currentMode = 'terminal';
+        
+        function connectVM() {
+            if (isConnected) return;
+            
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            const vmPlaceholder = document.getElementById('vmPlaceholder');
+            const vmModeSelector = document.getElementById('vmModeSelector');
+            
+            // Show connecting state
+            statusDot.className = 'status-dot connecting';
+            statusText.textContent = 'Connecting...';
+            
+            setTimeout(() => {
+                // Hide placeholder and show mode selector
+                vmPlaceholder.style.display = 'none';
+                vmModeSelector.style.display = 'flex';
+                
+                // Update status to connected
+                statusDot.className = 'status-dot connected';
+                statusText.textContent = 'Connected';
+                isConnected = true;
+                
+                // Start with terminal mode
+                switchMode('terminal');
+            }, 2000);
+        }
+
+        function switchMode(mode) {
+            // Update active button
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`button[onclick="switchMode('${mode}')"]`).classList.add('active');
+            
+            // Hide all modes
+            document.getElementById('terminal').style.display = 'none';
+            document.getElementById('vscode').style.display = 'none';
+            document.getElementById('pythonIDE').style.display = 'none';
+            document.getElementById('jupyter').style.display = 'none';
+            
+            // Show selected mode
+            currentMode = mode;
+            const targetId = mode === 'python' ? 'pythonIDE' : mode;
+            document.getElementById(targetId).style.display = 'block';
+            
+            // Special handling for terminal cursor
+            if (mode === 'terminal') {
+                startCursorBlink();
+            }
+        }
+
+        function resetVM() {
+            if (!isConnected) return;
+            
+            if (confirm('Are you sure you want to reset the virtual machine? All unsaved progress will be lost.')) {
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                const vmPlaceholder = document.getElementById('vmPlaceholder');
+                const vmModeSelector = document.getElementById('vmModeSelector');
+                
+                // Hide all VM interfaces
+                document.getElementById('terminal').style.display = 'none';
+                document.getElementById('vscode').style.display = 'none';
+                document.getElementById('pythonIDE').style.display = 'none';
+                document.getElementById('jupyter').style.display = 'none';
+                vmModeSelector.style.display = 'none';
+                
+                vmPlaceholder.style.display = 'flex';
+                statusDot.className = 'status-dot';
+                statusText.textContent = 'Disconnected';
+                isConnected = false;
+            }
+        }
+
+        function saveProgress() {
+            if (!isConnected) {
+                alert('Please connect to the virtual machine first.');
+                return;
+            }
+            
+            // Simulate saving
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Saving...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.textContent = 'Saved!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 1000);
+            }, 1500);
+        }
+
+        // Python VM Functions
+        function runPythonCode() {
+            const code = document.getElementById('pythonCode').value;
+            const output = document.getElementById('pythonOutput');
+            
+            if (!code.trim()) {
+                output.textContent = 'No code to execute. Please enter some Python code first.';
+                return;
+            }
+            
+            output.innerHTML = 'Executing code...<br><br>';
+            
+            // Simulate Python execution with realistic output
+            setTimeout(() => {
+                try {
+                    let result = '';
+                    
+                    // Handle specific Python commands and patterns
+                    if (code.includes('print(')) {
+                        const printRegex = /print\s*\(\s*['"`]([^'"`]*)['"`]\s*\)/g;
+                        let match;
+                        while ((match = printRegex.exec(code)) !== null) {
+                            result += match[1] + '<br>';
+                        }
+                        
+                        // Handle f-strings and variable prints
+                        const fStringRegex = /print\s*\(\s*f['"`]([^'"`]*)['"`]\s*\)/g;
+                        while ((match = fStringRegex.exec(code)) !== null) {
+                            let fString = match[1];
+                            fString = fString.replace(/\{sys\.version\}/, '3.9.16 (main, May 29 2023, 00:00:00) [GCC 11.2.0] on linux');
+                            fString = fString.replace(/\{platform\.system\(\)\}/, 'Linux');
+                            result += fString + '<br>';
+                        }
+                    }
+                    
+                    if (code.includes('sys.version') && !code.includes('print')) {
+                        result += '3.9.16 (main, May 29 2023, 00:00:00)<br>[GCC 11.2.0] on linux<br>';
+                    }
+                    
+                    if (code.includes('platform.system()') && !code.includes('print')) {
+                        result += 'Linux<br>';
+                    }
+                    
+                    if (code.includes('import pandas') || code.includes('import numpy')) {
+                        if (code.includes('print')) {
+                            // Already handled above
+                        } else {
+                            result += '✅ Data science libraries loaded successfully!<br>';
+                        }
+                    }
+                    
+                    if (code.includes('check_environment()')) {
+                        result += 'Python version: 3.9.16 (main, May 29 2023, 00:00:00) [GCC 11.2.0] on linux<br>';
+                        result += 'Platform: Linux<br>';
+                        result += 'Environment setup complete! ✅<br>';
+                    }
+                    
+                    if (code.includes('ImportError') || code.includes('try:')) {
+                        result += '✅ Data science libraries available!<br>';
+                    }
+                    
+                    // Default success message if no specific output
+                    if (!result.trim()) {
+                        result = 'Code executed successfully.<br>No output to display.';
+                    }
+                    
+                    result += '<br>>>> Ready for next command';
+                    output.innerHTML = result;
+                    
+                } catch (error) {
+                    output.innerHTML = `<span style="color: #dc3545;">Error: ${error.message}</span><br><br>>>> `;
+                }
+            }, 1200);
+        }
+
+        function clearPythonOutput() {
+            document.getElementById('pythonOutput').innerHTML = 'Output cleared.<br><br>Ready to execute Python code...<br>Click "Run" to execute your code.';
+        }
+
+        function loadSampleCode() {
+            const sampleCode = `# Lab 01: Environment Setup Verification
+import sys
+import platform
+
+def check_environment():
+    """Check Python environment setup"""
+    print(f"Python version: {sys.version}")
+    print(f"Platform: {platform.system()}")
+    print("Environment setup complete! ✅")
+
+if __name__ == "__main__":
+    check_environment()
+    
+    # Additional verification
+    try:
+        import pandas as pd
+        import numpy as np
+        print("✅ Data science libraries available!")
+    except ImportError as e:
+        print(f"❌ Missing library: {e}")`;
+        
+            document.getElementById('pythonCode').value = sampleCode;
+        }
+
+        // Cursor blinking animation
+        function startCursorBlink() {
+            const cursor = document.getElementById('terminalCursor');
+            if (cursor) {
+                setInterval(() => {
+                    cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+                }, 800);
+            }
+        }
+
+        // Sidebar controls
+        function toggleSidebarCollapse() {
+            const sidebar = document.getElementById('labSidebar');
+            const icon = document.getElementById('collapseIcon');
+            
+            sidebar.classList.toggle('collapsed');
+            icon.textContent = sidebar.classList.contains('collapsed') ? '→' : '←';
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('labSidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024) {
+                document.getElementById('labSidebar').classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Services - Lab Challenges</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .navigation {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Challenge Categories */
+        .challenge-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 150px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Challenges Grid */
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .challenge-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty-beginner {
+            background: #28a745;
+        }
+
+        .difficulty-intermediate {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .difficulty-advanced {
+            background: #dc3545;
+        }
+
+        .challenge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .challenge-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .challenge-subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .challenge-content {
+            padding: 25px;
+        }
+
+        .challenge-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .challenge-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .challenge-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .challenge-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .challenge-progress {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        /* Challenge Details Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .requirements-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .requirements-list h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .requirements-list ul {
+            padding-left: 20px;
+        }
+
+        .requirements-list li {
+            margin-bottom: 8px;
+            color: #6c757d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .challenge-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                min-width: auto;
+            }
+            
+            .challenge-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-links">
+                <a href="aiservices.html" class="nav-link">
+                    <span>🎓</span> Curriculum Overview
+                </a>
+                <a href="alllabs.html" class="nav-link">
+                    <span>📚</span> All Labs Index
+                </a>
+                <a href="content-index.html" class="nav-link">
+                    <span>📋</span> Content Index
+                </a>
+                <a href="lab-challenge.html" class="nav-link active">
+                    <span>⚡</span> Lab Challenges
+                </a>
+                <a href="lab-sample.html" class="nav-link">
+                    <span>🧪</span> Interactive Lab
+                </a>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>⚡ Lab Challenges</h1>
+            <p>Advanced coding challenges and capstone projects to test your skills and build impressive portfolio projects</p>
+        </div>
+
+        <!-- Challenge Tabs -->
+        <div class="challenge-tabs">
+            <button class="tab-btn active" onclick="filterChallenges('all')">🏆 All Challenges</button>
+            <button class="tab-btn" onclick="filterChallenges('python')">🐍 Python</button>
+            <button class="tab-btn" onclick="filterChallenges('ai')">🤖 AI/ML</button>
+            <button class="tab-btn" onclick="filterChallenges('api')">🌐 API</button>
+            <button class="tab-btn" onclick="filterChallenges('fullstack')">🔄 Full Stack</button>
+            <button class="tab-btn" onclick="filterChallenges('capstone')">💎 Capstone</button>
+        </div>
+
+        <!-- Challenges Grid -->
+        <div class="challenges-grid" id="challengesGrid">
+            <!-- Challenges will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <!-- Challenge Details Modal -->
+    <div class="modal" id="challengeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Challenge Title</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Challenge data
+        const challenges = [
+            {
+                id: 1,
+                title: "Python Calculator Pro",
+                subtitle: "Advanced calculator with GUI",
+                category: "python",
+                difficulty: "beginner",
+                icon: "🧮",
+                duration: "2-4 hours",
+                points: 150,
+                participants: 234,
+                description: "Build a comprehensive calculator application with both command-line and graphical interfaces. Implement scientific functions, memory operations, and history tracking.",
+                technologies: ["Python", "Tkinter", "Math", "JSON"],
+                requirements: [
+                    "Implement basic arithmetic operations (+, -, *, /)",
+                    "Add scientific functions (sin, cos, tan, log, sqrt)",
+                    "Create a graphical user interface using Tkinter",
+                    "Implement memory functions (M+, M-, MR, MC)",
+                    "Add calculation history with save/load functionality",
+                    "Handle edge cases and error conditions"
+                ],
+                deliverables: [
+                    "Working Python application with GUI",
+                    "Command-line version for power users",
+                    "Unit tests for all functions",
+                    "Documentation and user guide"
+                ]
+            },
+            {
+                id: 2,
+                title: "AI Chatbot Assistant",
+                subtitle: "Intelligent conversational AI",
+                category: "ai",
+                difficulty: "intermediate",
+                icon: "🤖",
+                duration: "6-8 hours",
+                points: 300,
+                participants: 189,
+                description: "Create an intelligent chatbot using modern NLP techniques and language models. Implement context awareness, conversation memory, and personality customization.",
+                technologies: ["Python", "OpenAI API", "LangChain", "Streamlit", "Vector DB"],
+                requirements: [
+                    "Integrate with OpenAI GPT API for responses",
+                    "Implement conversation memory and context",
+                    "Add personality customization options",
+                    "Create a web interface using Streamlit",
+                    "Implement knowledge base integration",
+                    "Add conversation export functionality"
+                ],
+                deliverables: [
+                    "Functional chatbot with web interface",
+                    "Conversation memory system",
+                    "Knowledge base integration",
+                    "API documentation"
+                ]
+            },
+            {
+                id: 3,
+                title: "RESTful API Server",
+                subtitle: "Complete backend service",
+                category: "api",
+                difficulty: "intermediate",
+                icon: "🌐",
+                duration: "8-10 hours",
+                points: 400,
+                participants: 156,
+                description: "Develop a complete RESTful API server with authentication, data validation, database integration, and comprehensive documentation.",
+                technologies: ["FastAPI", "PostgreSQL", "JWT", "SQLAlchemy", "Pydantic"],
+                requirements: [
+                    "Design and implement RESTful endpoints",
+                    "Add JWT-based authentication system",
+                    "Integrate with PostgreSQL database",
+                    "Implement data validation using Pydantic",
+                    "Add comprehensive error handling",
+                    "Create interactive API documentation"
+                ],
+                deliverables: [
+                    "Complete API server with all endpoints",
+                    "Database schema and migrations",
+                    "Authentication system",
+                    "Interactive API documentation"
+                ]
+            },
+            {
+                id: 4,
+                title: "ML Model Deployment",
+                subtitle: "Production ML pipeline",
+                category: "ai",
+                difficulty: "advanced",
+                icon: "🚀",
+                duration: "10-12 hours",
+                points: 500,
+                participants: 78,
+                description: "Build and deploy a complete machine learning pipeline from data preprocessing to model serving with monitoring and automated retraining.",
+                technologies: ["Python", "Scikit-learn", "Docker", "FastAPI", "MLflow", "AWS"],
+                requirements: [
+                    "Train and validate a machine learning model",
+                    "Create data preprocessing pipeline",
+                    "Containerize the model using Docker",
+                    "Deploy model as REST API service",
+                    "Implement model monitoring and logging",
+                    "Add automated retraining pipeline"
+                ],
+                deliverables: [
+                    "Trained ML model with validation metrics",
+                    "Containerized deployment package",
+                    "API service for model inference",
+                    "Monitoring and logging system"
+                ]
+            },
+            {
+                id: 5,
+                title: "E-commerce Platform",
+                subtitle: "Full-stack web application",
+                category: "fullstack",
+                difficulty: "advanced",
+                icon: "🛒",
+                duration: "15-20 hours",
+                points: 750,
+                participants: 45,
+                description: "Build a complete e-commerce platform with product catalog, shopping cart, payment processing, user authentication, and admin dashboard.",
+                technologies: ["React", "FastAPI", "PostgreSQL", "Stripe", "JWT", "Docker"],
+                requirements: [
+                    "Create responsive frontend with React",
+                    "Build complete backend API with FastAPI",
+                    "Implement user authentication and authorization",
+                    "Add product catalog with search and filtering",
+                    "Integrate payment processing with Stripe",
+                    "Create admin dashboard for management"
+                ],
+                deliverables: [
+                    "Complete frontend application",
+                    "Backend API with all endpoints",
+                    "Database with proper schema",
+                    "Payment integration"
+                ]
+            },
+            {
+                id: 6,
+                title: "Data Analytics Dashboard",
+                subtitle: "Interactive data visualization",
+                category: "python",
+                difficulty: "intermediate",
+                icon: "📊",
+                duration: "6-8 hours",
+                points: 350,
+                participants: 167,
+                description: "Create an interactive dashboard for data analysis and visualization with real-time updates, filtering capabilities, and export functionality.",
+                technologies: ["Python", "Pandas", "Plotly", "Dash", "SQLite"],
+                requirements: [
+                    "Load and process data from multiple sources",
+                    "Create interactive charts and graphs",
+                    "Implement filtering and search functionality",
+                    "Add real-time data updates",
+                    "Enable data export in multiple formats",
+                    "Create responsive dashboard layout"
+                ],
+                deliverables: [
+                    "Interactive web dashboard",
+                    "Data processing pipeline",
+                    "Chart and visualization components",
+                    "Export functionality"
+                ]
+            },
+            {
+                id: 7,
+                title: "AI Content Generator",
+                subtitle: "Multi-modal content creation",
+                category: "capstone",
+                difficulty: "advanced",
+                icon: "✨",
+                duration: "20-25 hours",
+                points: 1000,
+                participants: 23,
+                description: "Develop a comprehensive AI-powered content generation platform that can create text, images, code, and presentations based on user prompts.",
+                technologies: ["Python", "OpenAI API", "DALL-E", "Streamlit", "LangChain", "PDF"],
+                requirements: [
+                    "Integrate multiple AI models for different content types",
+                    "Create intuitive web interface for content generation",
+                    "Implement template system for various outputs",
+                    "Add content editing and refinement tools",
+                    "Enable export to multiple formats (PDF, DOCX, HTML)",
+                    "Implement user account system with project management"
+                ],
+                deliverables: [
+                    "Complete content generation platform",
+                    "Multi-modal AI integration",
+                    "Template management system",
+                    "Export functionality for all formats"
+                ]
+            },
+            {
+                id: 8,
+                title: "Microservices Architecture",
+                subtitle: "Distributed system design",
+                category: "api",
+                difficulty: "advanced",
+                icon: "🏗️",
+                duration: "12-15 hours",
+                points: 600,
+                participants: 56,
+                description: "Design and implement a microservices architecture with service discovery, load balancing, circuit breakers, and comprehensive monitoring.",
+                technologies: ["FastAPI", "Docker", "Kubernetes", "Redis", "PostgreSQL", "Prometheus"],
+                requirements: [
+                    "Design multiple microservices with clear boundaries",
+                    "Implement service-to-service communication",
+                    "Add service discovery and load balancing",
+                    "Implement circuit breaker pattern",
+                    "Create comprehensive monitoring and logging",
+                    "Deploy using container orchestration"
+                ],
+                deliverables: [
+                    "Multiple containerized microservices",
+                    "Service mesh configuration",
+                    "Monitoring and logging setup",
+                    "Deployment orchestration files"
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderChallenges(challengesToRender = challenges) {
+            const grid = document.getElementById('challengesGrid');
+            
+            if (challengesToRender.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: white;">
+                        <h3>No challenges found</h3>
+                        <p>Try selecting a different category.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = challengesToRender.map(challenge => `
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div class="difficulty-badge difficulty-${challenge.difficulty}">
+                            ${challenge.difficulty.charAt(0).toUpperCase() + challenge.difficulty.slice(1)}
+                        </div>
+                        <span class="challenge-icon">${challenge.icon}</span>
+                        <div class="challenge-title">${challenge.title}</div>
+                        <div class="challenge-subtitle">${challenge.subtitle}</div>
+                    </div>
+                    <div class="challenge-content">
+                        <div class="challenge-description">${challenge.description}</div>
+                        
+                        <div class="challenge-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">${challenge.duration}</span>
+                                <span class="stat-label">Duration</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">${challenge.points}</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">${challenge.participants}</span>
+                                <span class="stat-label">Attempts</span>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-tech">
+                            ${challenge.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                        </div>
+                        
+                        <div class="challenge-actions">
+                            <button class="btn btn-primary" onclick="startChallenge(${challenge.id})">
+                                🚀 Start Challenge
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewDetails(${challenge.id})">
+                                📋 Details
+                            </button>
+                        </div>
+                        
+                        <div class="challenge-progress" id="progress-${challenge.id}">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">Challenge not started</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterChallenges(category) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            currentFilter = category;
+            
+            let filtered = challenges;
+            if (category !== 'all') {
+                filtered = challenges.filter(challenge => challenge.category === category);
+            }
+            
+            renderChallenges(filtered);
+        }
+
+        function startChallenge(challengeId) {
+            const challenge = challenges.find(c => c.id === challengeId);
+            if (challenge) {
+                // Show progress bar
+                const progressDiv = document.getElementById(`progress-${challengeId}`);
+                progressDiv.style.display = 'block';
+                
+                // Simulate challenge start
+                alert(`Starting challenge: "${challenge.title}"\n\nThis would redirect you to the challenge workspace with:\n- Starter code and templates\n- Step-by-step instructions\n- Testing environment\n- Submission system`);
+                
+                // For demo, redirect to lab-sample.html
+                window.location.href = 'lab-sample.html';
+            }
+        }
+
+        function viewDetails(challengeId) {
+            const challenge = challenges.find(c => c.id === challengeId);
+            if (challenge) {
+                document.getElementById('modalTitle').textContent = challenge.title;
+                document.getElementById('modalBody').innerHTML = `
+                    <div class="challenge-description" style="margin-bottom: 20px;">
+                        <h3>🎯 Challenge Overview</h3>
+                        <p>${challenge.description}</p>
+                    </div>
+                    
+                    <div class="requirements-list">
+                        <h4>📋 Requirements</h4>
+                        <ul>
+                            ${challenge.requirements.map(req => `<li>${req}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="requirements-list">
+                        <h4>📦 Deliverables</h4>
+                        <ul>
+                            ${challenge.deliverables.map(del => `<li>${del}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="requirements-list">
+                        <h4>🛠️ Technologies</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                            ${challenge.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn btn-primary" onclick="startChallenge(${challenge.id}); closeModal();" style="margin-right: 10px;">
+                            🚀 Start This Challenge
+                        </button>
+                        <button class="btn btn-secondary" onclick="closeModal()">
+                            ← Back to Challenges
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('challengeModal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('challengeModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('challengeModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize the page
+        renderChallenges();
+    </script>
+</body>
+</html>

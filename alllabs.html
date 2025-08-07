@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Services Labs - Complete Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .module-navigation {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .module-navigation h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .module-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .module-nav-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .module-nav-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .nav-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .nav-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .nav-content p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .footer-nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-nav h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links .nav-link {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .module-nav-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .module-nav-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .quick-stats {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .navigation-links {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .navigation-links h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .nav-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-3px);
+            text-decoration: none;
+            color: white;
+        }
+
+        .module-section {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .module-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+        }
+
+        .module-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+        }
+
+        .module-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .labs-container {
+            padding: 30px;
+        }
+
+        .lab-category {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .category-header h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .category-info {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .labs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .labs-table th {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .labs-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .labs-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .lab-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .difficulty-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty-beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .duration-badge {
+            background: #e7f3ff;
+            color: #0366d6;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .resources-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resource-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .learning-paths {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .path-item {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .progress-tracking {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .checkbox-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .labs-table {
+                font-size: 0.9rem;
+            }
+            
+            .labs-table th,
+            .labs-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-links">
+                <a href="aiservices.html" class="nav-link">
+                    <span>🎓</span> Curriculum Overview
+                </a>
+                <a href="alllabs.html" class="nav-link active">
+                    <span>📚</span> Complete Labs Index
+                </a>
+                <a href="#contact" class="nav-link">
+                    <span>📞</span> Contact
+                </a>
+                <a href="#enrollment" class="nav-link">
+                    <span>✅</span> Enroll Now
+                </a>
+            </div>
+        </div>
+
+        <div class="header">
+            <h1>🎯 AI Services Labs - Complete Index</h1>
+            <p>A comprehensive collection of <strong>120 hands-on labs</strong> across <strong>4 modules</strong></p>
+            <p>From Python fundamentals to advanced MLOps practices</p>
+        </div>
+
+        <div class="quick-stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span>Total Modules</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">120</span>
+                    <span>Total Labs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5-6</span>
+                    <span>Weeks Duration</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2025-08-07</span>
+                    <span>Last Updated</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-links">
+            <h2>🚀 Navigation Quick Links</h2>
+            <div class="nav-grid">
+                <a href="#module1" class="nav-item">
+                    🐍 Module 1: Python Core Programming<br>
+                    <small>30 Labs | Foundation to Advanced</small>
+                </a>
+                <a href="#module2" class="nav-item">
+                    🤖 Module 2: Generative AI & LLMs<br>
+                    <small>30 Labs | AI Fundamentals to Production</small>
+                </a>
+                <a href="#module3" class="nav-item">
+                    🌐 Module 3: API Development<br>
+                    <small>30 Labs | REST to Enterprise APIs</small>
+                </a>
+                <a href="#module4" class="nav-item">
+                    ⚙️ Module 4: MLOps<br>
+                    <small>30 Labs | Data Engineering to Production</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Module Navigation -->
+        <div class="module-navigation">
+            <h3>🚀 Quick Jump to Modules</h3>
+            <div class="module-nav-grid">
+                <a href="#module1" class="module-nav-item">
+                    <span class="nav-icon">🐍</span>
+                    <div class="nav-content">
+                        <h4>Module 1: Python Core</h4>
+                        <p>30 labs • Foundation to Advanced</p>
+                    </div>
+                </a>
+                <a href="#module2" class="module-nav-item">
+                    <span class="nav-icon">🤖</span>
+                    <div class="nav-content">
+                        <h4>Module 2: Generative AI</h4>
+                        <p>30 labs • LLMs & Applications</p>
+                    </div>
+                </a>
+                <a href="#module3" class="module-nav-item">
+                    <span class="nav-icon">🌐</span>
+                    <div class="nav-content">
+                        <h4>Module 3: API Development</h4>
+                        <p>30 labs • FastAPI & Deployment</p>
+                    </div>
+                </a>
+                <a href="#module4" class="module-nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <div class="nav-content">
+                        <h4>Module 4: MLOps</h4>
+                        <p>30 labs • Production ML Systems</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Module 1: Python Core Programming -->
+        <div id="module1" class="module-section">
+            <div class="module-header">
+                <h2><span class="module-icon">🐍</span> Module 1: Python Core Programming</h2>
+                <div class="module-info">
+                    <div class="info-item">
+                        <strong>Total Labs:</strong> 30
+                    </div>
+                    <div class="info-item">
+                        <strong>Duration:</strong> 1.5 weeks
+                    </div>
+                    <div class="info-item">
+                        <strong>Directory:</strong> module_1_python_core_programming/
+                    </div>
+                </div>
+            </div>
+
+            <div class="labs-container">
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🎯 Foundation Labs (1-10)</h3>
+                        <div class="category-info">Essential Python concepts and development environment</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">01</span></td>
+                                <td>Introduction to Development Environment Setup</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">02</span></td>
+                                <td>Basic Syntax, Variables, Data Types</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">03</span></td>
+                                <td>Control Flow: if-else, for loops, while</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">04</span></td>
+                                <td>Data Structures: Lists, Tuples, Dictionaries</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">05</span></td>
+                                <td>Functions: Defining, calling, arguments</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">06</span></td>
+                                <td>Object-Oriented Programming (OOP)</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">07</span></td>
+                                <td>Modules & Packages: Importing, creating</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">08</span></td>
+                                <td>File I/O: Reading from and writing to files</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">09</span></td>
+                                <td>Error Handling: try-except-finally</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">10</span></td>
+                                <td>Generators and Decorators: Advanced concepts</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🔧 Intermediate Labs (11-20)</h3>
+                        <div class="category-info">Data science libraries, databases, and development tools</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">11</span></td>
+                                <td>List Comprehensions, Dictionary Comprehensions</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">12</span></td>
+                                <td>NumPy: N-dimensional arrays and functions</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">13</span></td>
+                                <td>Pandas: DataFrames, Series, data manipulation</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">14</span></td>
+                                <td>Database Integration: SQLite & MongoDB</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">15</span></td>
+                                <td>SQL Fundamentals to Complex Scripts</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">16</span></td>
+                                <td>Database Connectivity and CRUD Operations</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">17</span></td>
+                                <td>Vector Database - Fundamentals</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">18</span></td>
+                                <td>Virtual Environments: venv or conda</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">19</span></td>
+                                <td>Version Control with Git and GitHub</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">20</span></td>
+                                <td>Testing Frameworks & Quality Assurance</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🚀 Advanced Labs (21-30)</h3>
+                        <div class="category-info">Production-ready development, cloud platforms, and enterprise tools</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">21</span></td>
+                                <td>Debugging & Performance Profiling</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">22</span></td>
+                                <td>Documentation: Docstrings, README</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">23</span></td>
+                                <td>API Calling and Response Processing</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">24</span></td>
+                                <td>PDF Extractions and OCR Libraries</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">25</span></td>
+                                <td>CI/CD Concepts</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">26</span></td>
+                                <td>Cloud Platform Overview: AWS, Azure, GCP</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">27</span></td>
+                                <td>Monitoring and Logging for Production</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">28</span></td>
+                                <td>Frontend Fundamentals - HTML, CSS, JavaScript</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">29</span></td>
+                                <td>Building Streamlit apps for POC</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">30</span></td>
+                                <td>Advanced Python Features Integration</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: Generative AI -->
+        <div id="module2" class="module-section">
+            <div class="module-header">
+                <h2><span class="module-icon">🤖</span> Module 2: Generative AI & Large Language Models</h2>
+                <div class="module-info">
+                    <div class="info-item">
+                        <strong>Total Labs:</strong> 30
+                    </div>
+                    <div class="info-item">
+                        <strong>Duration:</strong> 2 weeks
+                    </div>
+                    <div class="info-item">
+                        <strong>Directory:</strong> module_2_generative_ai_&_large_language_models/
+                    </div>
+                </div>
+            </div>
+
+            <div class="labs-container">
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🎯 Foundation Labs (1-10)</h3>
+                        <div class="category-info">AI fundamentals, transformers, and LLM basics</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">01</span></td>
+                                <td>Generative AI Fundamentals and Types</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">02</span></td>
+                                <td>Transformer Architecture: Encoder-Decoder</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">03</span></td>
+                                <td>Understanding Embeddings and Vector Spaces</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">04</span></td>
+                                <td>Ethical AI and Responsible AI Development</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">05</span></td>
+                                <td>History and Evolution of LLMs</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">06</span></td>
+                                <td>LLM Capabilities: Text Generation</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">07</span></td>
+                                <td>Rate Limits, Thresholds & Best Practices</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">08</span></td>
+                                <td>Hugging Face Transformers Library</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">09</span></td>
+                                <td>LangChain/LlamaIndex Orchestration</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">10</span></td>
+                                <td>Evaluation of Generative Models</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🔧 Intermediate Labs (11-20)</h3>
+                        <div class="category-info">Prompt engineering, RAG systems, and AI agents</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">11</span></td>
+                                <td>Basic Prompt Engineering: Instructions</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">12</span></td>
+                                <td>Advanced Prompting: Few-shot, Chain-of-Thought</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">13</span></td>
+                                <td>Parameter Tuning: Temperature, Top-p</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">14</span></td>
+                                <td>Retrieval-Augmented Generation (RAG)</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">15</span></td>
+                                <td>RAG Retrieval Techniques: Dense, Sparse</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">16</span></td>
+                                <td>RAG Integration: Connecting retrieval systems</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">17</span></td>
+                                <td>RAG Optimization: Re-ranking, Filtering</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">18</span></td>
+                                <td>Introduction to AI Agents and Tools</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">19</span></td>
+                                <td>Agent Architectures: ReAct, Plan-Execute</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">20</span></td>
+                                <td>Agent Loops and Execution Flow</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🚀 Advanced Labs (21-30)</h3>
+                        <div class="category-info">Custom AI tools, multimodal AI, and production systems</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">21</span></td>
+                                <td>Designing Effective Tools for AI Agents</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">22</span></td>
+                                <td>Creating Custom Tools: Python Functions</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">23</span></td>
+                                <td>Code Execution as a Tool</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">24</span></td>
+                                <td>Guardrails and Safety Layers for AI</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">25</span></td>
+                                <td>Agent to Agent Communications</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">26</span></td>
+                                <td>Model Context Protocol Fundamentals</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">27</span></td>
+                                <td>Advanced LLM Fine-tuning Concepts</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">28</span></td>
+                                <td>Multimodal AI Integration</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">29</span></td>
+                                <td>LLM Performance Optimization</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">30</span></td>
+                                <td>Production LLM Deployment Strategies</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: API Development -->
+        <div id="module3" class="module-section">
+            <div class="module-header">
+                <h2><span class="module-icon">🌐</span> Module 3: API Design, Development & Deployment</h2>
+                <div class="module-info">
+                    <div class="info-item">
+                        <strong>Total Labs:</strong> 30
+                    </div>
+                    <div class="info-item">
+                        <strong>Duration:</strong> 2 weeks
+                    </div>
+                    <div class="info-item">
+                        <strong>Directory:</strong> module_3_api_design,_development_&_deployment/
+                    </div>
+                </div>
+            </div>
+
+            <div class="labs-container">
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🎯 Foundation Labs (1-10)</h3>
+                        <div class="category-info">REST fundamentals and FastAPI basics</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">01</span></td>
+                                <td>Web and API Fundamentals and REST</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">02</span></td>
+                                <td>HTTP Methods: GET, POST, PUT, DELETE</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">03</span></td>
+                                <td>REST Principles and JSON Format</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">04</span></td>
+                                <td>FastAPI Installation and Basic Setup</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">05</span></td>
+                                <td>Path Operations and Parameters</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">1-2 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">06</span></td>
+                                <td>Request Body Validation and Serialization</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">07</span></td>
+                                <td>Dependency Injection System</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">08</span></td>
+                                <td>Error Handling in APIs</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">09</span></td>
+                                <td>Async/await for Asynchronous Operations</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">10</span></td>
+                                <td>Integrating AI Models into APIs</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🔧 Intermediate Labs (11-20)</h3>
+                        <div class="category-info">LLM integration, authentication, and advanced features</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">11</span></td>
+                                <td>LLM API Integration using LangChain</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">12</span></td>
+                                <td>Streaming Responses from LLMs</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">13</span></td>
+                                <td>Building a Generate Endpoint</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">14</span></td>
+                                <td>API Routers and Structure Modularization</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">15</span></td>
+                                <td>Authentication and Authorization</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">16</span></td>
+                                <td>Session Management and Background Tasks</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">17</span></td>
+                                <td>Rate Throttling and Concurrency Control</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">18</span></td>
+                                <td>Security and Best Practices: Key Management</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">19</span></td>
+                                <td>Database Integration with SQLAlchemy</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">20</span></td>
+                                <td>Middleware and CORS Implementation</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🚀 Advanced Labs (21-30)</h3>
+                        <div class="category-info">Testing, vector databases, and containerization</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">21</span></td>
+                                <td>Unit Testing API Applications</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">22</span></td>
+                                <td>API Documentation and Testing Tools</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">23</span></td>
+                                <td>Code Review and Feedback Process</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">24</span></td>
+                                <td>Vector DB Integration Fundamentals</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">25</span></td>
+                                <td>Vector Database Options: ChromaDB, Pinecone</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">26</span></td>
+                                <td>Vector Search and Retrieval Implementation</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">27</span></td>
+                                <td>Introduction to Containers and Docker</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">28</span></td>
+                                <td>Writing Dockerfile and Building Images</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">29</span></td>
+                                <td>Docker Compose for Multi-service Apps</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">30</span></td>
+                                <td>Containerizing API Applications</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4: MLOps -->
+        <div id="module4" class="module-section">
+            <div class="module-header">
+                <h2><span class="module-icon">⚙️</span> Module 4: MLOps</h2>
+                <div class="module-info">
+                    <div class="info-item">
+                        <strong>Total Labs:</strong> 30
+                    </div>
+                    <div class="info-item">
+                        <strong>Duration:</strong> 2.5 weeks
+                    </div>
+                    <div class="info-item">
+                        <strong>Directory:</strong> module_4_mlops/
+                    </div>
+                </div>
+            </div>
+
+            <div class="labs-container">
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🎯 Foundation Labs (1-10)</h3>
+                        <div class="category-info">Data engineering and ML pipeline fundamentals</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">01</span></td>
+                                <td>Data Engineering for Machine Learning</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">02</span></td>
+                                <td>Data Collection, Cleaning and Preprocessing</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">03</span></td>
+                                <td>Data Validation and Preparation</td>
+                                <td><span class="difficulty-badge difficulty-beginner">Beginner</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">04</span></td>
+                                <td>Creating Scalable Data Ingestion Pipelines</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">05</span></td>
+                                <td>Feature Engineering and Validation</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">06</span></td>
+                                <td>Introduction to Machine Learning Pipelines</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">07</span></td>
+                                <td>DevOps Principles for Machine Learning</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">08</span></td>
+                                <td>Source Control for ML Projects</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">09</span></td>
+                                <td>Automate Machine Learning Workflows</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">10</span></td>
+                                <td>Continuous Deployment for Machine Learning</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🔧 Intermediate Labs (11-20)</h3>
+                        <div class="category-info">Azure ML platform and workspace management</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">11</span></td>
+                                <td>ML Pipelines: Data Versioning</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">12</span></td>
+                                <td>Azure Machine Learning Workspace Setup</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">13</span></td>
+                                <td>Azure ML Pipelines and Publishing</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">14</span></td>
+                                <td>Managing Machine Learning Workspaces</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">15</span></td>
+                                <td>Role-Based Access Control (RBAC)</td>
+                                <td><span class="difficulty-badge difficulty-intermediate">Intermediate</span></td>
+                                <td><span class="duration-badge">2-3 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">16</span></td>
+                                <td>Implementing AI Pipelines and Compute</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">17</span></td>
+                                <td>Azure Data Science Virtual Machines</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">18</span></td>
+                                <td>Managing Experiments and AutoML</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">19</span></td>
+                                <td>Datastore vs Dataset Management</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">20</span></td>
+                                <td>Monitoring ML Model Training Pipelines</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">3-4 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lab-category">
+                    <div class="category-header">
+                        <h3>🚀 Advanced Labs (21-30)</h3>
+                        <div class="category-info">Enterprise MLOps, CI/CD, and production systems</div>
+                    </div>
+                    <table class="labs-table">
+                        <thead>
+                            <tr>
+                                <th>Lab #</th>
+                                <th>Title</th>
+                                <th>Difficulty</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lab-number">21</span></td>
+                                <td>Azure MLOps with CI/CD Pipelines</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">22</span></td>
+                                <td>Continuous Integration for ML</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">23</span></td>
+                                <td>Continuous Deployment for Staging</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">24</span></td>
+                                <td>Testing End-to-End MLOps Pipelines</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">25</span></td>
+                                <td>GitHub Actions and Azure Machine Learning</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">26</span></td>
+                                <td>Databricks MLOps with MLflow</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">27</span></td>
+                                <td>Azure ML SDK V2 and MLOps Acceleration</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">28</span></td>
+                                <td>Responsible AI Implementation</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">29</span></td>
+                                <td>Feature Store: Feast in Azure</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lab-number">30</span></td>
+                                <td>Model Monitoring and Drift Detection</td>
+                                <td><span class="difficulty-badge difficulty-advanced">Advanced</span></td>
+                                <td><span class="duration-badge">4-5 hrs</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="resources-section">
+            <h2>📋 Additional Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-item">
+                    <h4>📖 Documentation Files</h4>
+                    <ul>
+                        <li>Curriculum Overview</li>
+                        <li>Instructor Master Guide</li>
+                        <li>Module README files</li>
+                        <li>Setup & Prerequisites</li>
+                    </ul>
+                </div>
+                <div class="resource-item">
+                    <h4>💻 System Requirements</h4>
+                    <ul>
+                        <li>Python 3.8+, 8GB RAM, Git</li>
+                        <li>VS Code with Python extensions</li>
+                        <li>Azure/AWS/GCP accounts</li>
+                        <li>Docker, Node.js, Postman</li>
+                    </ul>
+                </div>
+                <div class="resource-item">
+                    <h4>🤝 Support & Community</h4>
+                    <ul>
+                        <li>GitHub issues for problems</li>
+                        <li>Community discussions</li>
+                        <li>Regular updates and improvements</li>
+                        <li>Contribution guidelines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Paths -->
+        <div class="learning-paths">
+            <h2>🎓 Recommended Learning Paths</h2>
+            <div class="path-grid">
+                <div class="path-item">
+                    <h4>🥉 Beginner Path</h4>
+                    <ul>
+                        <li>Complete Foundation labs (1-10) in each module</li>
+                        <li>Focus on hands-on coding and concepts</li>
+                        <li>Take breaks between modules</li>
+                        <li>Practice coding regularly for concept reinforcement</li>
+                    </ul>
+                </div>
+                <div class="path-item">
+                    <h4>🥈 Intermediate Path</h4>
+                    <ul>
+                        <li>Complete all labs with project integrations</li>
+                        <li>Implement real-world scenarios</li>
+                        <li>Focus on production-ready code</li>
+                        <li>Build portfolio projects alongside labs</li>
+                    </ul>
+                </div>
+                <div class="path-item">
+                    <h4>🥇 Advanced Path</h4>
+                    <ul>
+                        <li>Focus on Advanced labs (21-30)</li>
+                        <li>Enterprise-scale solutions</li>
+                        <li>Open-source contributions</li>
+                        <li>Lead team projects and mentoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="progress-tracking">
+            <h2>🏆 Completion Tracking</h2>
+            <p>Track your progress through the comprehensive curriculum:</p>
+            
+            <h3 style="margin: 25px 0 15px 0; color: #2c3e50;">Module 1: Python Core Programming</h3>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m1-foundation">
+                    <label for="m1-foundation">Foundation Labs (1-10) - Python Basics</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m1-intermediate">
+                    <label for="m1-intermediate">Intermediate Labs (11-20) - Data & Databases</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m1-advanced">
+                    <label for="m1-advanced">Advanced Labs (21-30) - Production & Integration</label>
+                </div>
+            </div>
+
+            <h3 style="margin: 25px 0 15px 0; color: #2c3e50;">Module 2: Generative AI & LLMs</h3>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m2-foundation">
+                    <label for="m2-foundation">Foundation Labs (1-10) - AI Fundamentals</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m2-intermediate">
+                    <label for="m2-intermediate">Intermediate Labs (11-20) - RAG & Agents</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m2-advanced">
+                    <label for="m2-advanced">Advanced Labs (21-30) - Advanced AI Systems</label>
+                </div>
+            </div>
+
+            <h3 style="margin: 25px 0 15px 0; color: #2c3e50;">Module 3: API Design & Development</h3>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m3-foundation">
+                    <label for="m3-foundation">Foundation Labs (1-10) - API Basics</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m3-intermediate">
+                    <label for="m3-intermediate">Intermediate Labs (11-20) - Advanced APIs</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m3-advanced">
+                    <label for="m3-advanced">Advanced Labs (21-30) - Production Deployment</label>
+                </div>
+            </div>
+
+            <h3 style="margin: 25px 0 15px 0; color: #2c3e50;">Module 4: MLOps</h3>
+            <div class="checkbox-grid">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m4-foundation">
+                    <label for="m4-foundation">Foundation Labs (1-10) - MLOps Fundamentals</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m4-intermediate">
+                    <label for="m4-intermediate">Intermediate Labs (11-20) - Azure ML Platform</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="m4-advanced">
+                    <label for="m4-advanced">Advanced Labs (21-30) - Enterprise MLOps</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <h3>🔗 Navigation</h3>
+            <div class="footer-links">
+                <a href="aiservices.html" class="nav-link">
+                    <span>🎓</span> Back to Curriculum Overview
+                </a>
+                <a href="#module1" class="nav-link">
+                    <span>🐍</span> Python Module
+                </a>
+                <a href="#module2" class="nav-link">
+                    <span>🤖</span> AI Module
+                </a>
+                <a href="#module3" class="nav-link">
+                    <span>🌐</span> API Module
+                </a>
+                <a href="#module4" class="nav-link">
+                    <span>⚙️</span> MLOps Module
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Progress tracking persistence
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            // Load saved state
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+
+            // Save state on change
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>

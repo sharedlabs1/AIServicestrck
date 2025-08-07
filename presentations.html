@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Services - Presentations Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .navigation {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-link.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            color: #495057;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Presentations Grid */
+        .presentations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .presentation-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .presentation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .presentation-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .slide-count {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .presentation-content {
+            padding: 20px;
+        }
+
+        .presentation-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .presentation-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .module-tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .presentation-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .presentation-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .presentations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navigation">
+            <div class="nav-links">
+                <a href="aiservices.html" class="nav-link">
+                    <span>🎓</span> Curriculum Overview
+                </a>
+                <a href="alllabs.html" class="nav-link">
+                    <span>📚</span> All Labs Index
+                </a>
+                <a href="content-index.html" class="nav-link">
+                    <span>📋</span> Content Index
+                </a>
+                <a href="presentations.html" class="nav-link active">
+                    <span>📊</span> Presentations
+                </a>
+                <a href="lab-sample.html" class="nav-link">
+                    <span>🧪</span> Interactive Lab
+                </a>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Presentations Library</h1>
+            <p>Comprehensive slide decks covering all course topics with visual examples and detailed explanations</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">80</span>
+                <span class="stat-label">Total Presentations</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2000+</span>
+                <span class="stat-label">Total Slides</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">4</span>
+                <span class="stat-label">Course Modules</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">25</span>
+                <span class="stat-label">Avg Slides per Deck</span>
+            </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">Module</label>
+                    <select class="filter-select" id="moduleFilter">
+                        <option value="all">All Modules</option>
+                        <option value="python">Python Fundamentals</option>
+                        <option value="ai">Generative AI & LLMs</option>
+                        <option value="api">API Development</option>
+                        <option value="mlops">MLOps</option>
+                        <option value="data">Data Science</option>
+                        <option value="ml">Machine Learning</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Difficulty</label>
+                    <select class="filter-select" id="difficultyFilter">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group" style="flex: 1;">
+                    <label class="filter-label">Search</label>
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search presentations...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Presentations Grid -->
+        <div class="presentations-grid" id="presentationsGrid">
+            <!-- Presentations will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample presentation data
+        const presentations = [
+            {
+                id: 1,
+                title: "Introduction to Python Programming",
+                module: "python",
+                difficulty: "beginner",
+                slides: 45,
+                duration: "2 hours",
+                description: "Comprehensive introduction to Python syntax, data types, and basic programming concepts.",
+                icon: "🐍"
+            },
+            {
+                id: 2,
+                title: "Variables and Data Types",
+                module: "python",
+                difficulty: "beginner",
+                slides: 35,
+                duration: "1.5 hours",
+                description: "Deep dive into Python variables, numbers, strings, and boolean operations.",
+                icon: "📊"
+            },
+            {
+                id: 3,
+                title: "Control Flow and Loops",
+                module: "python",
+                difficulty: "beginner",
+                slides: 40,
+                duration: "2 hours",
+                description: "Master if-else statements, for loops, while loops, and conditional logic.",
+                icon: "🔄"
+            },
+            {
+                id: 4,
+                title: "Functions and Modules",
+                module: "python",
+                difficulty: "intermediate",
+                slides: 50,
+                duration: "2.5 hours",
+                description: "Learn to create reusable functions and organize code into modules.",
+                icon: "🔧"
+            },
+            {
+                id: 5,
+                title: "Object-Oriented Programming",
+                module: "python",
+                difficulty: "intermediate",
+                slides: 60,
+                duration: "3 hours",
+                description: "Classes, objects, inheritance, and encapsulation in Python.",
+                icon: "🏗️"
+            },
+            {
+                id: 6,
+                title: "Introduction to AI and Machine Learning",
+                module: "ai",
+                difficulty: "beginner",
+                slides: 55,
+                duration: "2.5 hours",
+                description: "History of AI, types of machine learning, and modern applications.",
+                icon: "🤖"
+            },
+            {
+                id: 7,
+                title: "Large Language Models Overview",
+                module: "ai",
+                difficulty: "intermediate",
+                slides: 48,
+                duration: "2 hours",
+                description: "Architecture and capabilities of modern LLMs like GPT and Claude.",
+                icon: "🧠"
+            },
+            {
+                id: 8,
+                title: "Prompt Engineering Techniques",
+                module: "ai",
+                difficulty: "intermediate",
+                slides: 42,
+                duration: "2 hours",
+                description: "Strategies for effective prompt design and optimization.",
+                icon: "✨"
+            },
+            {
+                id: 9,
+                title: "Building AI Applications",
+                module: "ai",
+                difficulty: "advanced",
+                slides: 65,
+                duration: "3 hours",
+                description: "End-to-end development of AI-powered applications and services.",
+                icon: "🚀"
+            },
+            {
+                id: 10,
+                title: "RESTful API Design Principles",
+                module: "api",
+                difficulty: "beginner",
+                slides: 38,
+                duration: "1.5 hours",
+                description: "REST architecture, HTTP methods, and API design best practices.",
+                icon: "🌐"
+            },
+            {
+                id: 11,
+                title: "FastAPI Framework Deep Dive",
+                module: "api",
+                difficulty: "intermediate",
+                slides: 52,
+                duration: "2.5 hours",
+                description: "Building high-performance APIs with FastAPI and async programming.",
+                icon: "⚡"
+            },
+            {
+                id: 12,
+                title: "API Authentication and Security",
+                module: "api",
+                difficulty: "advanced",
+                slides: 45,
+                duration: "2 hours",
+                description: "OAuth, JWT, API keys, and security best practices.",
+                icon: "🔐"
+            },
+            {
+                id: 13,
+                title: "Introduction to MLOps",
+                module: "mlops",
+                difficulty: "intermediate",
+                slides: 40,
+                duration: "2 hours",
+                description: "MLOps principles, CI/CD for ML, and production deployment strategies.",
+                icon: "⚙️"
+            },
+            {
+                id: 14,
+                title: "Model Deployment and Monitoring",
+                module: "mlops",
+                difficulty: "advanced",
+                slides: 55,
+                duration: "2.5 hours",
+                description: "Container deployment, model versioning, and performance monitoring.",
+                icon: "📈"
+            },
+            {
+                id: 15,
+                title: "Data Analysis with Pandas",
+                module: "data",
+                difficulty: "beginner",
+                slides: 50,
+                duration: "2.5 hours",
+                description: "Data manipulation, cleaning, and analysis using Pandas library.",
+                icon: "🐼"
+            },
+            {
+                id: 16,
+                title: "Data Visualization Techniques",
+                module: "data",
+                difficulty: "intermediate",
+                slides: 43,
+                duration: "2 hours",
+                description: "Creating compelling visualizations with Matplotlib and Seaborn.",
+                icon: "📊"
+            },
+            {
+                id: 17,
+                title: "Statistical Analysis Fundamentals",
+                module: "data",
+                difficulty: "intermediate",
+                slides: 47,
+                duration: "2 hours",
+                description: "Descriptive statistics, probability, and hypothesis testing.",
+                icon: "📈"
+            },
+            {
+                id: 18,
+                title: "Supervised Learning Algorithms",
+                module: "ml",
+                difficulty: "intermediate",
+                slides: 58,
+                duration: "3 hours",
+                description: "Linear regression, decision trees, and ensemble methods.",
+                icon: "🎯"
+            },
+            {
+                id: 19,
+                title: "Unsupervised Learning Techniques",
+                module: "ml",
+                difficulty: "advanced",
+                slides: 52,
+                duration: "2.5 hours",
+                description: "Clustering, dimensionality reduction, and anomaly detection.",
+                icon: "🔍"
+            },
+            {
+                id: 20,
+                title: "Model Evaluation and Optimization",
+                module: "ml",
+                difficulty: "advanced",
+                slides: 48,
+                duration: "2 hours",
+                description: "Cross-validation, hyperparameter tuning, and performance metrics.",
+                icon: "🎯"
+            }
+        ];
+
+        const moduleNames = {
+            python: "Python Fundamentals",
+            ai: "Generative AI & LLMs",
+            api: "API Development",
+            mlops: "MLOps",
+            data: "Data Science",
+            ml: "Machine Learning"
+        };
+
+        function renderPresentations(presentationsToRender = presentations) {
+            const grid = document.getElementById('presentationsGrid');
+            
+            if (presentationsToRender.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #6c757d;">
+                        <h3>No presentations found</h3>
+                        <p>Try adjusting your search or filter criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = presentationsToRender.map(presentation => `
+                <div class="presentation-card">
+                    <div class="presentation-thumbnail">
+                        <span>${presentation.icon}</span>
+                        <div class="slide-count">${presentation.slides} slides</div>
+                    </div>
+                    <div class="presentation-content">
+                        <div class="presentation-title">${presentation.title}</div>
+                        <div class="presentation-meta">
+                            <span class="module-tag">${moduleNames[presentation.module]}</span>
+                            <span>${presentation.duration}</span>
+                        </div>
+                        <div class="presentation-description">${presentation.description}</div>
+                        <div class="presentation-actions">
+                            <button class="btn btn-primary" onclick="viewPresentation(${presentation.id})">
+                                📖 View Slides
+                            </button>
+                            <button class="btn btn-secondary" onclick="downloadPresentation(${presentation.id})">
+                                ⬇️ Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPresentations() {
+            const moduleFilter = document.getElementById('moduleFilter').value;
+            const difficultyFilter = document.getElementById('difficultyFilter').value;
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+
+            let filtered = presentations.filter(presentation => {
+                const matchesModule = moduleFilter === 'all' || presentation.module === moduleFilter;
+                const matchesDifficulty = difficultyFilter === 'all' || presentation.difficulty === difficultyFilter;
+                const matchesSearch = presentation.title.toLowerCase().includes(searchTerm) ||
+                                    presentation.description.toLowerCase().includes(searchTerm);
+
+                return matchesModule && matchesDifficulty && matchesSearch;
+            });
+
+            renderPresentations(filtered);
+        }
+
+        function viewPresentation(id) {
+            const presentation = presentations.find(p => p.id === id);
+            if (presentation) {
+                alert(`Opening presentation: "${presentation.title}"\n\nThis would open the PowerPoint presentation in a new window or embedded viewer.`);
+                // In a real implementation, this would open the actual presentation file
+            }
+        }
+
+        function downloadPresentation(id) {
+            const presentation = presentations.find(p => p.id === id);
+            if (presentation) {
+                alert(`Downloading: "${presentation.title}"\n\nThis would start the download of the PowerPoint file.`);
+                // In a real implementation, this would trigger the file download
+            }
+        }
+
+        // Event listeners
+        document.getElementById('moduleFilter').addEventListener('change', filterPresentations);
+        document.getElementById('difficultyFilter').addEventListener('change', filterPresentations);
+        document.getElementById('searchBox').addEventListener('input', filterPresentations);
+
+        // Initial render
+        renderPresentations();
+    </script>
+</body>
+</html>
